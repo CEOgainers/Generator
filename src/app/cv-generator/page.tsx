@@ -189,11 +189,29 @@ export default function CVGeneratorPage() {
   };
 
   const handleDirectPdfDownload = async () => {
-    if (!componentRef.current) return;
     setIsPdfLoading(true);
+    setIsRenderingAllForZip(true);
     try {
       setStatusMessage("Generating crisp PDF with clickable links...");
-      await downloadElementAsPdf(componentRef.current, documentTitle, {
+      await new Promise((resolve) => setTimeout(resolve, 350));
+
+      const refMap: Record<CvTemplateId, HTMLElement | null> = {
+        "strict-2page": hiddenStrict2Ref.current,
+        "strict-1page": hiddenStrict1Ref.current,
+        scholar: hiddenScholarRef.current,
+        hybrid: hiddenHybridRef.current,
+        ivy: hiddenIvyRef.current,
+        modern: hiddenModernRef.current,
+        europass: hiddenEuropassRef.current,
+        "europass-classic": hiddenEuropassClassicRef.current,
+      };
+
+      const targetEl = refMap[template] || componentRef.current;
+      if (!targetEl) {
+        throw new Error("Template element not ready");
+      }
+
+      await downloadElementAsPdf(targetEl, documentTitle, {
         isSinglePage: template === "strict-1page",
         europassBlueFrame: template === "europass-classic",
       });
@@ -204,6 +222,7 @@ export default function CVGeneratorPage() {
       alert("Failed to generate PDF. Please try Print PDF as fallback.");
       setStatusMessage(null);
     } finally {
+      setIsRenderingAllForZip(false);
       setIsPdfLoading(false);
     }
   };

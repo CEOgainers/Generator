@@ -95,8 +95,35 @@ export const createPdfBlobFromElement = async (
     useCORS: true,
     backgroundColor: "#ffffff",
     logging: false,
-    windowWidth: element.scrollWidth,
-    windowHeight: element.scrollHeight,
+    scrollX: 0,
+    scrollY: 0,
+    x: 0,
+    y: 0,
+    width: Math.ceil(rootWidth),
+    height: Math.ceil(rootHeight),
+    windowWidth: Math.max(816, Math.ceil(rootWidth)),
+    windowHeight: Math.ceil(rootHeight),
+    onclone: (clonedDoc, clonedEl) => {
+      // Sanitize Tailwind v4 modern color functions (oklch, lab, lch, color-mix) that crash html2canvas
+      clonedDoc.querySelectorAll("style").forEach((styleTag) => {
+        const css = styleTag.textContent || "";
+        if (/(oklch|oklab|lab|lch|color-mix)\(/i.test(css)) {
+          styleTag.textContent = css
+            .replace(/oklch\([^)]*\)/gi, "#1e293b")
+            .replace(/oklab\([^)]*\)/gi, "#1e293b")
+            .replace(/lab\([^)]*\)/gi, "#1e293b")
+            .replace(/lch\([^)]*\)/gi, "#1e293b")
+            .replace(/color-mix\([^)]*\)/gi, "#1e293b");
+        }
+      });
+
+      clonedDoc.body.style.background = "#ffffff";
+      if (clonedEl) {
+        clonedEl.style.boxShadow = "none";
+        clonedEl.style.margin = "0";
+        clonedEl.style.maxWidth = "none";
+      }
+    },
   });
 
   const pdf = new jsPDF({
