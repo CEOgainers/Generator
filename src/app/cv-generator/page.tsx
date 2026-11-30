@@ -9,6 +9,7 @@ import StrictTwoPageTemplate from "../../components/StrictTwoPageTemplate";
 import ResumeTemplate from "../../components/ResumeTemplate";
 import ModernTemplate from "../../components/ModernTemplate";
 import EuropassTemplate from "../../components/EuropassTemplate";
+import EuropassClassicTemplate from "../../components/EuropassClassicTemplate";
 import HybridTemplate from "../../components/HybridTemplate";
 import { useResume } from "../context/ResumeContext";
 import { generateWordDoc } from "../../lib/docxGenerator";
@@ -34,7 +35,7 @@ export default function CVGeneratorPage() {
   const { data, loadData, updateData } = useResume();
   const componentRef = useRef<HTMLDivElement>(null);
   const [template, setTemplate] = useState<
-    "strict-2page" | "strict-1page" | "scholar" | "hybrid" | "ivy" | "modern" | "europass"
+    "strict-2page" | "strict-1page" | "scholar" | "hybrid" | "ivy" | "modern" | "europass" | "europass-classic"
   >("strict-2page");
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isPasteModalOpen, setIsPasteModalOpen] = useState(false);
@@ -51,6 +52,7 @@ export default function CVGeneratorPage() {
   const hiddenIvyRef = useRef<HTMLDivElement>(null);
   const hiddenModernRef = useRef<HTMLDivElement>(null);
   const hiddenEuropassRef = useRef<HTMLDivElement>(null);
+  const hiddenEuropassClassicRef = useRef<HTMLDivElement>(null);
 
   const clientName = data?.personalInfo
     ? (
@@ -221,12 +223,13 @@ export default function CVGeneratorPage() {
         modern: hiddenModernRef.current,
         ivy: hiddenIvyRef.current,
         europass: hiddenEuropassRef.current,
+        "europass-classic": hiddenEuropassClassicRef.current,
       };
 
       await downloadAllAsZip(data, templateElements, template, (msg) => {
         setStatusMessage(msg);
       });
-      setStatusMessage("All 7 PDF formats + 1 Editable .docx + JSON downloaded in ZIP!");
+      setStatusMessage("All 8 PDF formats + 1 Editable .docx + JSON downloaded in ZIP!");
       setTimeout(() => setStatusMessage(null), 4500);
     } catch (err) {
       console.error("Error downloading all as zip:", err);
@@ -375,10 +378,10 @@ export default function CVGeneratorPage() {
                 className={styles.zipBtn}
                 onClick={handleDownloadAllZip}
                 disabled={isZipLoading}
-                title="Download all 7 CV templates as separate PDFs + 1 editable .docx + JSON backup in one ZIP"
+                title="Download all 8 CV templates as separate PDFs + 1 editable .docx + JSON backup in one ZIP"
               >
                 <Archive size={16} />
-                {isZipLoading ? "Generating PDFs & DOCX..." : "Download All (7 PDFs + DOCX ZIP)"}
+                {isZipLoading ? "Generating PDFs & DOCX..." : "Download All (8 PDFs + DOCX ZIP)"}
               </button>
             </div>
           </div>
@@ -403,6 +406,7 @@ export default function CVGeneratorPage() {
                         | "ivy"
                         | "modern"
                         | "europass"
+                        | "europass-classic"
                     )
                   }
                 >
@@ -412,7 +416,8 @@ export default function CVGeneratorPage() {
                   <option value="hybrid">Professional + Academic Hybrid</option>
                   <option value="modern">Modern Academic</option>
                   <option value="ivy">Ivy League</option>
-                  <option value="europass">Europass Style</option>
+                  <option value="europass">Europass Clean (No Overlap)</option>
+                  <option value="europass-classic">Europass Classic (Blue Frame)</option>
                 </select>
               </div>
 
@@ -522,6 +527,7 @@ export default function CVGeneratorPage() {
           {template === "ivy" && <ResumeTemplate ref={componentRef} />}
           {template === "modern" && <ModernTemplate ref={componentRef} />}
           {template === "europass" && <EuropassTemplate ref={componentRef} />}
+          {template === "europass-classic" && <EuropassClassicTemplate ref={componentRef} />}
         </div>
 
         {/* Hidden Offscreen Renderers for Multi-Format ZIP PDF Export */}
@@ -545,6 +551,7 @@ export default function CVGeneratorPage() {
             <ResumeTemplate ref={hiddenIvyRef} />
             <ModernTemplate ref={hiddenModernRef} />
             <EuropassTemplate ref={hiddenEuropassRef} />
+            <EuropassClassicTemplate ref={hiddenEuropassClassicRef} />
           </div>
         )}
       </section>

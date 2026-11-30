@@ -146,8 +146,8 @@ export const createPdfBlobFromElement = async (
 
   // Multi-page smart pagination
   const pageDomHeight = pdfHeight / ptPerDomPx; // ~1056px for 816px width
-  const subsequentTopMarginDom = 34; // ~0.35in top margin on pages 2+
-  const bottomMarginDom = 34; // ~0.35in bottom safety buffer
+  const subsequentTopMarginDom = 42; // ~0.44in top margin on pages 2+ matching page 1
+  const bottomMarginDom = 42; // ~0.44in bottom safety buffer matching page 1
 
   const slices: Array<{ startDomY: number; endDomY: number; topOffsetDom: number }> = [];
   let cursorY = 0;
@@ -182,7 +182,7 @@ export const createPdfBlobFromElement = async (
             breakY = box.top - 3;
             adjusted = true;
           }
-        } else if (box.isHeading && box.bottom <= breakY && breakY - box.bottom < 38) {
+        } else if (box.isHeading && box.bottom <= breakY && breakY - box.bottom < 52) {
           // Prevent orphaned section heading at bottom of page
           if (box.top > cursorY + 20) {
             breakY = box.top - 4;

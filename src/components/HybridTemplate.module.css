@@ -205,6 +205,8 @@
   min-width: 0;
   padding-right: 12px;
   word-break: break-word;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .itemSubheader {
@@ -232,6 +234,8 @@
   break-inside: avoid;
   page-break-inside: avoid;
   word-break: break-word;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .paragraph {
@@ -256,6 +260,8 @@
   margin: 3px 0;
   color: #1e293b;
   word-break: break-word;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .bold {

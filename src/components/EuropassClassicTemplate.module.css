@@ -1,0 +1,308 @@
+.resumePage {
+  width: 8.5in;
+  min-height: 11in;
+  padding: 0.95in 0.85in 0.95in 0.85in;
+  background-color: white;
+  color: #333;
+  font-family: Arial, Helvetica, sans-serif;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  margin: 0 auto;
+  box-sizing: border-box;
+  display: block;
+  position: relative;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  max-width: 100%;
+}
+
+@media print {
+  @page {
+    size: letter portrait;
+    margin: 0.55in 0.75in;
+  }
+  .resumePage {
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0.35in 0.35in !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 0 !important;
+  }
+  .sectionTitle {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+  .section,
+  .item,
+  .row,
+  .infoRow {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  .noPhotoPrint {
+    display: none !important;
+  }
+}
+
+/* Classic Europass Light-Blue Top & Bottom Corner Frame Decorations */
+.pageDecorationTop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 22px;
+  background-color: #8caad4;
+  pointer-events: none;
+}
+.pageDecorationTop::before,
+.pageDecorationTop::after {
+  content: "";
+  position: absolute;
+  top: 22px;
+  width: 18px;
+  height: 55px;
+  background-color: #8caad4;
+}
+.pageDecorationTop::before {
+  left: 0;
+}
+.pageDecorationTop::after {
+  right: 0;
+}
+
+.pageDecorationBottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 22px;
+  background-color: #8caad4;
+  pointer-events: none;
+}
+.pageDecorationBottom::before,
+.pageDecorationBottom::after {
+  content: "";
+  position: absolute;
+  bottom: 22px;
+  width: 18px;
+  height: 55px;
+  background-color: #8caad4;
+}
+.pageDecorationBottom::before {
+  left: 0;
+}
+.pageDecorationBottom::after {
+  right: 0;
+}
+
+.headerSection {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 100%;
+  margin-bottom: 18px;
+  position: relative;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  box-sizing: border-box;
+}
+
+.profilePicContainer {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-right: 22px;
+  flex-shrink: 0;
+  cursor: pointer;
+  position: relative;
+  background-color: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #ddd;
+}
+
+.profilePic {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.placeholderPic {
+  color: #888;
+  font-size: 13px;
+  text-align: center;
+  padding: 10px;
+}
+
+.headerRight {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding-right: 14px;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  max-width: 100%;
+}
+
+.name {
+  font-size: 23px;
+  font-weight: bold;
+  color: #0e4e96;
+  margin: 0 0 8px 0;
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+.contactRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 13px;
+  margin-bottom: 5px;
+  color: #444;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+
+.locationRow {
+  white-space: normal;
+  align-items: flex-start;
+}
+
+.icon {
+  color: #0e4e96;
+  margin-right: 8px;
+  flex-shrink: 0;
+}
+
+.contactRow a {
+  color: #0e4e96;
+  text-decoration: underline;
+  word-break: break-all;
+  overflow-wrap: anywhere;
+}
+
+.europassLogo {
+  display: flex;
+  align-items: flex-start;
+  flex-shrink: 0;
+  margin-left: 12px;
+  margin-top: 4px;
+}
+
+.section {
+  margin-bottom: 12px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.sectionTitle {
+  font-size: 15.5px;
+  font-weight: bold;
+  color: #0e4e96;
+  text-transform: uppercase;
+  margin: 0 0 8px 0;
+  border-bottom: 1.5px solid #0e4e96;
+  padding-bottom: 3px;
+  break-after: avoid !important;
+  page-break-after: avoid !important;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.aboutMe {
+  font-size: 12.5px;
+  line-height: 1.35;
+  margin: 0;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.item {
+  margin-bottom: 10px;
+  break-inside: avoid !important;
+  page-break-inside: avoid !important;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.itemHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  font-weight: bold;
+  font-size: 13px;
+  color: #222;
+  margin-bottom: 2px;
+}
+
+.itemTitle {
+  font-weight: bold;
+  color: #000;
+}
+
+.itemDate {
+  color: #555;
+  font-size: 12.5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.itemSubheader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 12.5px;
+  color: #555;
+  margin-bottom: 3px;
+}
+
+.bullets {
+  margin: 4px 0 0 0;
+  padding-left: 18px;
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+
+.bullet {
+  margin-bottom: 3px;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.infoRow {
+  font-size: 12.5px;
+  margin-bottom: 3px;
+  line-height: 1.35;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.bold {
+  font-weight: bold;
+}
+
+.pubItem {
+  font-size: 12.5px;
+  margin-bottom: 6px;
+  line-height: 1.35;
+  text-align: justify;
+  text-justify: inter-word;
+  break-inside: avoid !important;
+  page-break-inside: avoid !important;
+}
+
+.pubItem a {
+  color: #0e4e96;
+  text-decoration: underline;
+}

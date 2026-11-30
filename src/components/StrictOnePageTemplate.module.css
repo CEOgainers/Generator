@@ -158,6 +158,8 @@
   font-size: 12px;
   margin: 1px 0 0 0;
   line-height: 1.25;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .bold {
@@ -192,6 +194,8 @@
   min-width: 0;
   padding-right: 8px;
   word-break: break-word;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .numberedRow {
@@ -213,6 +217,8 @@
 .numberedBody {
   flex: 1;
   min-width: 0;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .bulletDateCol {

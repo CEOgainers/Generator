@@ -11,7 +11,8 @@ export type CvTemplateId =
   | "hybrid"
   | "modern"
   | "ivy"
-  | "europass";
+  | "europass"
+  | "europass-classic";
 
 export const downloadAllAsZip = async (
   data: ResumeData,
@@ -68,8 +69,13 @@ export const downloadAllAsZip = async (
     },
     {
       id: "europass",
-      filename: `${clientName}_Europass_CV.pdf`,
-      description: "Europass CV (PDF)",
+      filename: `${clientName}_Europass_Clean_CV.pdf`,
+      description: "Europass Clean CV (PDF)",
+    },
+    {
+      id: "europass-classic",
+      filename: `${clientName}_Europass_Classic_BlueFrame_CV.pdf`,
+      description: "Europass Classic Blue Frame CV (PDF)",
     },
   ];
 

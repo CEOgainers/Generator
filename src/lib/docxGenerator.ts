@@ -13,7 +13,7 @@ import { ResumeData } from "../app/context/ResumeContext";
 
 export const createWordDocBlob = async (
   data: ResumeData,
-  template: "strict-2page" | "strict-1page" | "scholar" | "ivy" | "modern" | "europass" | "hybrid" = "strict-2page"
+  template: "strict-2page" | "strict-1page" | "scholar" | "ivy" | "modern" | "europass" | "europass-classic" | "hybrid" = "strict-2page"
 ): Promise<{ blob: Blob; filename: string }> => {
   const sections = [];
 
@@ -554,7 +554,9 @@ export const createWordDocBlob = async (
     : template === "hybrid" 
     ? `${clientName}_Hybrid_CV.docx` 
     : template === "europass"
-    ? `${clientName}_Europass_CV.docx`
+    ? `${clientName}_Europass_Clean_CV.docx`
+    : template === "europass-classic"
+    ? `${clientName}_Europass_Classic_CV.docx`
     : template === "modern"
     ? `${clientName}_Modern_Academic_CV.docx`
     : `${clientName}_Academic_Cv.docx`;
@@ -565,7 +567,7 @@ export const createWordDocBlob = async (
 
 export const generateWordDoc = async (
   data: ResumeData,
-  template: "strict-2page" | "strict-1page" | "scholar" | "ivy" | "modern" | "europass" | "hybrid" = "strict-2page"
+  template: "strict-2page" | "strict-1page" | "scholar" | "ivy" | "modern" | "europass" | "europass-classic" | "hybrid" = "strict-2page"
 ) => {
   const { blob, filename } = await createWordDocBlob(data, template);
   saveAs(blob, filename);
