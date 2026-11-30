@@ -159,7 +159,7 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  font-size: 14.5px;
+  font-size: 14px;
   margin-bottom: 2px;
   word-break: break-word;
 }
@@ -178,7 +178,7 @@
   text-align: right;
   font-weight: 600;
   color: #475569;
-  font-size: 13.5px;
+  font-size: 14px;
   margin-left: 12px;
 }
 

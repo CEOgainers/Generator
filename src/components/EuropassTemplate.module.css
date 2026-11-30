@@ -193,12 +193,11 @@
 }
 
 .aboutMe {
-  font-size: 12px;
-  line-height: 1.25;
+  font-size: 13px;
+  line-height: 1.35;
   margin: 0;
   text-align: justify;
   text-justify: inter-word;
-  text-align: justify;
   break-inside: avoid;
   page-break-inside: avoid;
   word-break: break-word;
@@ -218,7 +217,8 @@
 }
 
 .itemTitle {
-  font-size: 14px;
+  font-size: 13px;
+  font-weight: bold;
   color: #0e4e96;
   margin-bottom: 2px;
   word-break: break-word;
@@ -226,7 +226,7 @@
 }
 
 .itemSubheader {
-  font-size: 12px;
+  font-size: 13px;
   margin-bottom: 2px;
   word-break: break-word;
   overflow-wrap: break-word;
@@ -255,15 +255,15 @@
 .bullets {
   margin: 0;
   padding-left: 24px;
-  font-size: 12px;
+  font-size: 13px;
   list-style-type: none; /* We will use custom bullet */
   word-break: break-word;
   overflow-wrap: break-word;
 }
 
 .bullet {
-  margin-bottom: 2px;
-  line-height: 1.15;
+  margin-bottom: 3px;
+  line-height: 1.35;
   position: relative;
   word-break: break-word;
   overflow-wrap: break-word;
@@ -281,7 +281,7 @@
 .publicationLink {
   color: #0e4e96;
   text-decoration: underline;
-  font-size: 12px;
+  font-size: 13px;
   word-break: break-all;
   overflow-wrap: anywhere;
 }
