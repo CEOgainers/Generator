@@ -9,8 +9,8 @@ export function middleware(request: NextRequest) {
 
   // Check if the user is authenticated via cookie
   const authCookie = request.cookies.get('auth_token');
-  const envPassword = process.env.SYSTEM_PASSWORD || 'iamgainer123';
-  const envEmail = process.env.SYSTEM_EMAIL || 'gaiersfuture@gmail.com';
+  const envPassword = process.env.SYSTEM_PASSWORD || 'RakibAponVaiVai';
+  const envEmail = process.env.SYSTEM_EMAIL || 'service.for.gainers@gmail.com';
 
   // We hash the email and password together simply for the cookie value
   const expectedToken = Buffer.from(`${envEmail}:${envPassword}`).toString('base64');

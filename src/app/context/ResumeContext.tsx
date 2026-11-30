@@ -175,6 +175,7 @@ export interface ResumeData {
   hiddenSections?: string[];
   themeColor?: "navy" | "slate" | "emerald" | "burgundy" | "classic";
   fontFamily?: "calibri" | "arial" | "times" | "georgia";
+  fontSize?: number;
 }
 
 const initialData: ResumeData = {
@@ -336,8 +337,9 @@ const initialData: ResumeData = {
   },
   customSections: [],
   hiddenSections: [],
-  themeColor: "navy",
-  fontFamily: "calibri"
+  themeColor: "classic",
+  fontFamily: "times",
+  fontSize: 100
 };
 
 interface ResumeContextType {
@@ -535,8 +537,9 @@ export const ResumeProvider = ({ children }: { children: ReactNode }) => {
       removedContentJustification: { ...initialData.removedContentJustification, ...(newData?.removedContentJustification || {}) },
       customSections: newData?.customSections || [],
       hiddenSections: newData?.hiddenSections || [],
-      themeColor: newData?.themeColor || "navy",
-      fontFamily: newData?.fontFamily || "calibri",
+      themeColor: newData?.themeColor || "classic",
+      fontFamily: newData?.fontFamily || "times",
+      fontSize: typeof newData?.fontSize === "number" ? newData.fontSize : 100,
     };
     setData(mergedData);
   };

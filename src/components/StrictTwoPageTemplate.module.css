@@ -1,0 +1,242 @@
+.resumePage {
+  width: 8.5in;
+  min-height: 11in;
+  padding: 0.45in 0.7in;
+  background-color: #ffffff;
+  color: #000000;
+  font-family: 'Times New Roman', Times, Georgia, serif;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  margin: 0 auto;
+  box-sizing: border-box;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  line-height: 1.32;
+}
+
+@media print {
+  @page {
+    size: letter portrait;
+    margin: 0.45in 0.7in;
+  }
+  .resumePage {
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 0 !important;
+  }
+  .bulletRow,
+  .numberedRow,
+  .eduItem,
+  .refCard,
+  .sectionTitle {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 12px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.name {
+  font-size: 24px;
+  font-weight: bold;
+  text-align: center;
+  margin: 0 0 4px 0;
+  color: #000000;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  font-family: 'Times New Roman', Times, Georgia, serif;
+}
+
+.contactLine {
+  font-size: 13.5px;
+  margin: 0 0 3px 0;
+  color: #000000;
+  line-height: 1.35;
+}
+
+.linksLine {
+  font-size: 13.5px;
+  margin: 0;
+  color: #000000;
+  line-height: 1.35;
+}
+
+.linkItem {
+  color: #0000ee !important;
+  text-decoration: underline !important;
+  cursor: pointer;
+}
+
+.section {
+  margin-top: 11px;
+  margin-bottom: 8px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.sectionTitle {
+  font-family: 'Times New Roman', Times, Georgia, serif;
+  font-size: 15px;
+  font-weight: bold;
+  border-bottom: 1.5px solid #000000;
+  margin: 0 0 6px 0;
+  padding-bottom: 1px;
+  break-after: avoid !important;
+  page-break-after: avoid !important;
+  letter-spacing: 0.2px;
+}
+
+.eduItem {
+  margin-bottom: 8px;
+  break-inside: avoid !important;
+  page-break-inside: avoid !important;
+}
+
+.rowBetween {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.boldTitle {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.dateText {
+  font-size: 14px;
+  font-weight: bold;
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-align: right;
+  margin-left: 12px;
+}
+
+.instText {
+  font-size: 14px;
+}
+
+.locText {
+  font-size: 14px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-align: right;
+  margin-left: 12px;
+}
+
+.eduDetail {
+  font-size: 14px;
+  margin: 1px 0 0 0;
+  line-height: 1.35;
+}
+
+.bold {
+  font-weight: bold;
+}
+
+.bulletList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bulletRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 5px;
+  font-size: 14px;
+  line-height: 1.35;
+  break-inside: avoid !important;
+  page-break-inside: avoid !important;
+}
+
+.bulletSymbol {
+  width: 15px;
+  flex-shrink: 0;
+  text-align: left;
+}
+
+.bulletBody {
+  flex: 1;
+  min-width: 0;
+  padding-right: 12px;
+  word-break: break-word;
+}
+
+.bulletDateCol {
+  flex-shrink: 0;
+  text-align: right;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: bold;
+  margin-left: 12px;
+}
+
+.numberedRow {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 6px;
+  font-size: 13.5px;
+  line-height: 1.35;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.numberPrefix {
+  width: 18px;
+  flex-shrink: 0;
+  font-weight: bold;
+}
+
+.numberedBody {
+  flex: 1;
+  min-width: 0;
+  word-break: break-word;
+}
+
+.referencesGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 6px;
+  font-size: 13.5px;
+  line-height: 1.35;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.refCard {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.refName {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.refSubtitle {
+  font-size: 13.5px;
+}
+
+.refContact {
+  font-size: 13.5px;
+}
+
+.plainText {
+  font-size: 14px;
+  margin: 0 0 4px 0;
+  line-height: 1.35;
+}
+

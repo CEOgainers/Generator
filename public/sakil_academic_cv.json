@@ -1,0 +1,258 @@
+{
+  "resumeStrategy": {
+    "targetCountries": ["United States"],
+    "targetPrograms": ["Ph.D. in Chemistry", "Physical Chemistry"],
+    "researchFocus": [
+      "Physical Chemistry",
+      "Electrochemical Sensing",
+      "Nanocomposites",
+      "E-waste Recycling"
+    ],
+    "careerGoals": "",
+    "resumeType": "Academic Research Curriculum Vitae",
+    "pageTarget": "2 pages",
+    "maximumPageLimit": "2 pages"
+  },
+  "personalInfo": {
+    "firstName": "MD",
+    "lastName": "SAKIL",
+    "fullName": "MD SAKIL",
+    "email": "sakil.chem.du@gmail.com",
+    "phone": "",
+    "location": "8450 Cambridge Street, Houston, TX-77054",
+    "linkedin": "",
+    "googleScholar": "https://scholar.google.com/citations?user=MdSakil",
+    "researchGate": "https://www.researchgate.net/profile/Md-Sakil",
+    "orcid": "",
+    "portfolio": "",
+    "nationality": "Bangladeshi",
+    "profilePicture": "",
+    "aboutMe": "",
+    "personalId": "",
+    "dateOfBirth": "",
+    "placeOfBirth": ""
+  },
+  "education": [
+    {
+      "id": "edu_1",
+      "institution": "Department of Chemistry, University of Dhaka, Bangladesh",
+      "location": "",
+      "degree": "M.S. in Physical Chemistry",
+      "major": "",
+      "date": "Feb 2024 - Nov 2025",
+      "gpa": "3.91 out of 4.00",
+      "ranking": "2nd position",
+      "thesis": "",
+      "advisor": "",
+      "coursework": ""
+    },
+    {
+      "id": "edu_2",
+      "institution": "Department of Chemistry, University of Dhaka, Bangladesh",
+      "location": "",
+      "degree": "B.S. (Honours) in Chemistry,",
+      "major": "",
+      "date": "Jan 2019 - Jan 2024",
+      "gpa": "3.60 out of 4.00",
+      "ranking": "",
+      "thesis": "",
+      "advisor": "",
+      "coursework": ""
+    }
+  ],
+  "researchExperience": [
+    {
+      "id": "rex_1",
+      "institution": "Electrochemistry Research Laboratory (ECRL), University of Dhaka",
+      "location": "",
+      "role": "Graduate Researcher",
+      "date": "Feb 2024 – Aug 2025",
+      "supervisor": "",
+      "bullets": [
+        "Completed an M.S. thesis in collaboration with Bangladesh Council of Scientific and Industrial Research (BCSIR), developed Ag/Co/rGO nanocomposite-based sensor manufactured from recycled e-waste for electrochemical antibiotic detection. I led synthesis and electrode fabrication, developed and optimized electrochemical methods, and validated sensor performance in real human sample. I coordinated materials characterization with collaborators, prepared manuscripts and supervised junior students in experimental design, measurements, and data analysis."
+      ]
+    },
+    {
+      "id": "rex_2",
+      "institution": "Institute of National Analytical Research and Service (INARS), Bangladesh Council of Scientific and Industrial Research (BCSIR)",
+      "location": "",
+      "role": "Research Student",
+      "date": "Feb 2024- Aug 2025",
+      "supervisor": "",
+      "bullets": [
+        "At INARS, I synthesized and characterized materials for my M.S. thesis and contributed to a collaborative project on sorbitol-functionalized GO/Fe nanocomposites for antibiotic adsorption. I supported materials characterization (XRD, FTIR, SEM, TEM), contributed to experimental work, and assisted with manuscript preparation."
+      ]
+    },
+    {
+      "id": "rex_3",
+      "institution": "ECRL, University of Dhaka",
+      "location": "",
+      "role": "Undergraduate Project Student",
+      "date": "Jan 2023- Oct 2023",
+      "supervisor": "",
+      "bullets": [
+        "During my undergraduate studies at the University of Dhaka, I researched the speciation and analytical applications of Mn–L-Methionine and mixed Mn–Methionine–Catechol complexes for detecting dopamine (DA) and ascorbic acid (AA). I demonstrated that the mixed-ligand complex enabled simultaneous detection of DA and AA, while the single-ligand complex allowed only individual detection."
+      ]
+    }
+  ],
+  "experience": [],
+  "selectedPublications": [],
+  "selectedProjects": [],
+  "honorsAwardsScholarships": [],
+  "standardizedTests": [],
+  "certificationsTraining": [],
+  "activities": [],
+  "additional": {
+    "technicalSkills": "Electrochemical Techniques, Instrumental Analysis, Materials Synthesis",
+    "programmingSkills": "Microsoft Office Suite, OriginPro, SigmaPlot, ChemDraw, Image j, XPSPEAK, X’Pert Highscore",
+    "laboratorySkills": "CHI660 workstation, LC-MS/MS, Tube Furnace, FT-IR, UV-Vis Spectrometer",
+    "languages": "English (Fluent), Bengali (Native)",
+    "professionalMemberships": "",
+    "peerReviewActivities": "",
+    "certifications": "",
+    "awards": "",
+    "additionalAcademicStrength": ""
+  },
+  "removedContentJustification": {
+    "removedSections": [],
+    "removedPublications": [],
+    "removedProjects": [],
+    "removedExperience": [],
+    "removedEducation": [],
+    "overallFilteringSummary": ""
+  },
+  "customSections": [
+    {
+      "id": "sec_publications",
+      "sectionTitle": "Publications",
+      "items": [
+        {
+          "id": "pub_1",
+          "title": "**Sakil, M.**, Yasmin, S., & Jabbar, M. A. (2025). *A Hexagonal Ag/Co/rGO Nanocomposite-Based Sensor for the Electrochemical Detection of Metronidazole*. Published, **ACS Applied Nano Materials**. (Q1, I.F.5.8)\nDOI: https://doi.org/10.1021/acsnm.5c04109"
+        },
+        {
+          "id": "pub_2",
+          "title": "Kusum, A. M., **Sakil, M.**, et al. (2025). *Sorbitol-Modified Graphene Oxide–Iron Oxide Nanocomposite for Efficient Doxycycline Removal: Mechanistic and Kinetic Insights*. Published **-RSC Advances** (Q1; I.F. 6.1)\nDOI: https://doi.org/10.1039/d5ra07287e"
+        }
+      ]
+    },
+    {
+      "id": "sec_conferences",
+      "sectionTitle": "Conference Presentations",
+      "items": [
+        {
+          "id": "conf_1",
+          "title": "**Sakil, M.**, Kusum, A.M., (2025, *October*). From E-Waste to Electrochemical Excellence: A Sustainable Ternary Nanohybrid Sensor for Ultra-Sensitive Metronidazole Detection. *Poster & Oral Flash Presentation – 6th Commonwealth Chemistry Poster (RSC)*, United Kingdom DOI: [10.13140/RG.2.2.33278.04162](https://doi.org/10.13140/RG.2.2.33278.04162)"
+        },
+        {
+          "id": "conf_2",
+          "title": "**Sakil, M.**, Yasmin, S., & Kabir, H. (2025, *October*). Electrochemical Detection of Dopamine Using Leaf-Shaped ZnO from Recycled Battery Zinc Shells. *Poster Presentation, 1st International Conference on Science and Humanities for Sustainable Development*, Bangladesh. DOI: [10.13140/RG.2.2.10419.08481](https://doi.org/10.13140/RG.2.2.10419.08481)"
+        },
+        {
+          "id": "conf_3",
+          "title": "**Sakil, M.**, Yasmin, (2025, *September*). Sustainable Fabrication of CuO@rGO Hybrid Materials from Battery Waste for High-Performance Glucose Detection. *Poster presentation at- RUEC 1st International Research Conference*, Bangladesh. DOI: [10.13140/RG.2.2.12150.46403](https://doi.org/10.13140/RG.2.2.12150.46403)"
+        }
+      ]
+    },
+    {
+      "id": "sec_skills",
+      "sectionTitle": "Technical Skills",
+      "items": [
+        {
+          "id": "sk_1",
+          "title": "**Electrochemical Techniques:** CV, EIS, DPV, GCD, SWV, LSV, Amperometry, Fixed Potential analysis"
+        },
+        {
+          "id": "sk_2",
+          "title": "**Instrumental Analysis:** LC-MS/MS, FTIR, XRD, XPS, FESEM, EDS, HRTEM,"
+        },
+        {
+          "id": "sk_3",
+          "title": "**Materials Synthesis:** Green synthesis, functionalization, morphology control"
+        },
+        {
+          "id": "sk_4",
+          "title": "**Instruments:** CHI660 workstation (USA), LC-MS/MS, Tube Furnace, FT-IR and UV-Vis Spectrometer"
+        },
+        {
+          "id": "sk_5",
+          "title": "**Software:** Microsoft Office Suite, OriginPro, SigmaPlot, ChemDraw, Image j, XPSPEAK, X’Pert Highscore"
+        }
+      ]
+    },
+    {
+      "id": "sec_awards",
+      "sectionTitle": "Awards and Achievements",
+      "items": [
+        {
+          "id": "awd_1",
+          "title": "**National Science and Technology (NST) Fellowship** – *Awarded by the National Science and Technology Ministry to support MS thesis research in Physical Chemistry.*",
+          "date": "2025"
+        },
+        {
+          "id": "awd_2",
+          "title": "**University Merit Scholarship for Academic Excellence** – *Awarded by the University of Dhaka in recognition of outstanding BSc (Hons) performance, punctuality, and overall conduct.*",
+          "date": "2024"
+        },
+        {
+          "id": "awd_3",
+          "title": "**Dr. Maliha Khatun–Muhammad Nurul Huda Scholarship** – *Awarded by the Department of Chemistry, University of Dhaka, for strong academic performance in the senior year.*",
+          "date": "2024"
+        },
+        {
+          "id": "awd_4",
+          "title": "**District 2nd Runner-Up in the Chemistry Olympiad** *(Higher Secondary Level)*",
+          "date": "2017"
+        }
+      ]
+    },
+    {
+      "id": "sec_leadership",
+      "sectionTitle": "Leadership & Other experience",
+      "items": [
+        {
+          "id": "ldr_1",
+          "title": "**Chemistry Instructor (A/O Level, Edexcel)** – Axis Education, Dhaka",
+          "date": "2022-2024"
+        },
+        {
+          "id": "ldr_2",
+          "title": "**Vice President, Resonance** – Dr. Muhammad Shahidullah Hall Chemistry Family",
+          "date": "2023–2024"
+        },
+        {
+          "id": "ldr_3",
+          "title": "**Class Representative**, Department of Chemistry, University of Dhaka",
+          "date": "2019–2025"
+        },
+        {
+          "id": "ldr_4",
+          "title": "**Co-founder**, Chemistry Club, University of Dhaka",
+          "date": "Nov 2025"
+        }
+      ]
+    },
+    {
+      "id": "sec_references",
+      "sectionTitle": "References",
+      "items": [
+        {
+          "id": "ref_1",
+          "title": "Dr. Md. Abdul Jabbar",
+          "subtitle": "Professor, Department of Chemistry\nUniversity of Dhaka, Dhaka-1000, Bangladesh",
+          "description": "Mobile: +8801916574966\nE-mail: jabbar@du.ac.bd"
+        },
+        {
+          "id": "ref_2",
+          "title": "Dr. Sabina Yasmin",
+          "subtitle": "Senior Scientific Officer (INARS)\nBangladesh Council of Scientific & Industrial Research (BCSIR)",
+          "description": "Mobile: +8801908468186\nE-mail: sabinayasmin@bcsir.gov.bd"
+        }
+      ]
+    }
+  ],
+  "hiddenSections": [],
+  "themeColor": "classic",
+  "fontFamily": "times"
+}
+

@@ -1,0 +1,245 @@
+{
+  "resumeStrategy": {
+    "targetCountries": [
+      "United States"
+    ],
+    "targetPrograms": [
+      "Ph.D. in Chemistry",
+      "Ph.D. in Organic Chemistry",
+      "Ph.D. in Materials Chemistry"
+    ],
+    "researchFocus": [
+      "Synthetic and Coordination Chemistry",
+      "Schiff Base Metal Complexes",
+      "Electrocatalysis and Methanol Oxidation",
+      "Nanocomposite Development",
+      "Environmental Remediation"
+    ],
+    "careerGoals": "Doctoral research in chemistry, followed by research and development contributions in Bangladesh, with long-term interests in pharmaceutical and chemical industries.",
+    "resumeType": "Academic Research Curriculum Vitae",
+    "pageTarget": "2 pages",
+    "maximumPageLimit": "2 pages"
+  },
+  "personalInfo": {
+    "firstName": "AFZAL",
+    "lastName": "HUSSAIN",
+    "fullName": "AFZAL HUSSAIN",
+    "email": "mdafzalhussain262@gmail.com",
+    "phone": "+8801789879133",
+    "location": "Dhaka, Bangladesh",
+    "linkedin": "",
+    "googleScholar": "",
+    "researchGate": "",
+    "orcid": "",
+    "portfolio": "",
+    "nationality": "Bangladeshi",
+    "profilePicture": "",
+    "aboutMe": "",
+    "personalId": "",
+    "dateOfBirth": "",
+    "placeOfBirth": ""
+  },
+  "education": [
+    {
+      "id": "edu_1",
+      "institution": "Department of Chemistry, University of Dhaka, Bangladesh",
+      "location": "Dhaka, Bangladesh",
+      "degree": "M.S. in Organic Chemistry",
+      "major": "Organic Chemistry",
+      "date": "March 2025 – October 2026",
+      "gpa": "First-year GPA: 3.66/4.00; Thesis: A+; Thesis Oral: A+",
+      "ranking": "",
+      "thesis": "Synthesis of Waste-Derived Thiolated Graphene Oxide Supported Pd–Co Alloy Electrocatalysts for Alkaline Methanol Oxidation",
+      "advisor": "Dr. Kawsari Akhter (University of Dhaka), Dr. Sabina Yasmin and Dr. Humayun Kabir (BCSIR)",
+      "coursework": "Advanced Reaction Mechanism; Spectroscopic Methods in Organic Chemistry; Separation and Chromatographic Techniques; Advanced Heterocyclic Compounds and Caged Hydrocarbons; Organic Pollutants in the Environment; Medicinal and Pharmaceutical Chemistry"
+    },
+    {
+      "id": "edu_2",
+      "institution": "Department of Chemistry, University of Dhaka, Bangladesh",
+      "location": "Dhaka, Bangladesh",
+      "degree": "B.S. (Honours) in Chemistry",
+      "major": "Chemistry",
+      "date": "January 2020 – March 2025",
+      "gpa": "3.33/4.00",
+      "ranking": "",
+      "thesis": "",
+      "advisor": "",
+      "coursework": ""
+    }
+  ],
+  "researchExperience": [
+    {
+      "id": "rex_1",
+      "institution": "Institute of National Analytical Research and Services (INARS), Bangladesh Council of Scientific and Industrial Research (BCSIR)",
+      "location": "Dhaka, Bangladesh",
+      "role": "Research Assistant",
+      "date": "",
+      "supervisor": "Dr. Humayun Kabir; Dr. Sabina Yasmin",
+      "bullets": [
+        "Investigate waste-derived metal nanocomposites for pollutant removal and electrochemically modified materials for methanol oxidation.",
+        "Contributed to Pd–Co/thiolated graphene oxide electrocatalyst research and a cellulose/graphene oxide–iron oxide–nickel hydroxide composite study of aqueous doxycycline removal.",
+        "Participate in manuscript development on nanomaterial synthesis and electrochemical/environmental applications."
+      ]
+    },
+    {
+      "id": "rex_2",
+      "institution": "Bose Centre for Advanced Study and Research in Natural Sciences, University of Dhaka",
+      "location": "Dhaka, Bangladesh",
+      "role": "Research Fellow",
+      "date": "July 2025 – June 2026",
+      "supervisor": "Professor Dr. Kawsari Akhter",
+      "bullets": [
+        "Investigated the synthesis, characterization, physicochemical properties, and potential antibacterial applications of metal complexes derived from N,N′-bis(salicylidene)-o-phenylenediamine.",
+        "Contributed to research publication and oral presentation on coordination chemistry and structure–activity relationships."
+      ]
+    },
+    {
+      "id": "rex_3",
+      "institution": "Organic Synthesis Research Laboratory, University of Dhaka",
+      "location": "Dhaka, Bangladesh",
+      "role": "Undergraduate Researcher",
+      "date": "January 2024 – January 2025",
+      "supervisor": "Professor Dr. Md. Ershad Halim",
+      "bullets": [
+        "Investigated synthesis, isolation, and characterization of salen-based metal complexes.",
+        "Participated in spectroscopic and computational investigations of Schiff base coordination compounds, contributing to publications and conference presentations."
+      ]
+    }
+  ],
+  "experience": [],
+  "selectedPublications": [],
+  "selectedProjects": [],
+  "honorsAwardsScholarships": [],
+  "standardizedTests": [],
+  "certificationsTraining": [],
+  "activities": [],
+  "additional": {
+    "technicalSkills": "Organic and Schiff base synthesis; coordination compounds; nanomaterial/nanocomposite synthesis; electrocatalyst development; catalytic performance and stability evaluation; environmental pollutant-removal studies",
+    "programmingSkills": "Not specified in supplied profile; not claimed",
+    "laboratorySkills": "Synthesis, isolation, and characterization of metal complexes; spectroscopic research; electrochemical materials evaluation; collaborative structural/computational studies",
+    "languages": "Not specified in supplied profile",
+    "professionalMemberships": "",
+    "peerReviewActivities": "",
+    "certifications": "",
+    "awards": "Best Presenter Recognition (2026); CBET University Scholarship (2021–2024)",
+    "additionalAcademicStrength": "First-authored published electrocatalysis paper; published coordination-chemistry studies; international oral and poster presentations; research manuscript under revision"
+  },
+  "removedContentJustification": {
+    "removedSections": [],
+    "removedPublications": [],
+    "removedProjects": [],
+    "removedExperience": [],
+    "removedEducation": [],
+    "overallFilteringSummary": "Personal anecdotes, unverified instrument proficiency, and unverified language scores are excluded from this two-page academic CV."
+  },
+  "customSections": [
+    {
+      "id": "sec_publications",
+      "sectionTitle": "Selected Publications",
+      "items": [
+        {
+          "id": "pub_1",
+          "title": "**Hussain, A.**, Kabir, M. H., Datta, S., Halim, M. E., Akhter, K., Ahamed, P., & Yasmin, S. (2026). Cubic Pd-Co Alloy Anchored on Waste-Derived Reduced Thiolated Graphene Oxide for Electrochemical Methanol Oxidation with Excellent Stability. *RSC Applied Interfaces*. Published. DOI: 10.1039/d6lf00197a"
+        },
+        {
+          "id": "pub_2",
+          "title": "Adhara, A. I., Halim, M. E., **Hussain, A.**, Chhanda, S. A., Akhter, K., Mia, M. S., Islam, M. S., & Uddin, N. (2026). Metal-Dependent Coordination Behavior and Biological Activity of H₂Salophen-Based Zr(IV), V(IV), Cr(III), Mo(VI), and Ag(I) Complexes: Spectroscopic and Computational Studies. *Next Materials*, 13, 103026. Published. DOI: 10.1016/j.nxmate.2026.103026"
+        },
+        {
+          "id": "pub_3",
+          "title": "Zohora, F. T., Wasif, A., **Hussain, A.**, Alam, M. J., Debnath, T., & Halim, M. E. (2026). Synthesis, Characterization, and Computational Studies of SalophH₂-Metal Complexes: Structural and Electronic Properties with Stability Insights. *Journal of Molecular Structure*, 1349, 143634. Published. DOI: 10.1016/j.molstruc.2025.143634"
+        },
+        {
+          "id": "pub_4",
+          "title": "**Hussain, A.**, Yasmin, S., Talukder, M., Hasan, M. K., Bashar, M. S., Sharmin, A., Pathan, M. H., Kabir, M. A., & Kabir, M. H. Dual-Waste-Derived Cellulose/Graphene Oxide–Iron Oxide–Nickel Hydroxide Nanocomposite for Doxycycline Removal from Aqueous Media. *New Journal of Chemistry*. Under revision."
+        }
+      ]
+    },
+    {
+      "id": "sec_conferences",
+      "sectionTitle": "Conference Presentations",
+      "items": [
+        {
+          "id": "conf_1",
+          "title": "Cross-Metal Comparative Study of Sal-OAPH₂ Schiff-Base Complexes: Spectroscopic Characterization, DFT Modeling, and Antibacterial Correlation. Oral presentation, 5th International Üsküdar Scientific Research Congress, Istanbul (2025)."
+        },
+        {
+          "id": "conf_2",
+          "title": "Synthesis, Characterization, and Antimicrobial Evaluation of Schiff Base–Metal Complexes Derived from o-Aminophenol and Salicylaldehyde. Poster, 1st International Conference on Science and Humanities for Sustainable Development (2025)."
+        },
+        {
+          "id": "conf_3",
+          "title": "Computational Analysis of Schiff Base Metal Complexes: Structural and Electronic Properties with Stability Insights. Poster, 9th Conference of the Bangladesh Crystallographic Association (2025)."
+        }
+      ]
+    },
+    {
+      "id": "sec_skills",
+      "sectionTitle": "Research Skills",
+      "items": [
+        {
+          "id": "sk_1",
+          "title": "Synthesis: organic and Schiff base compounds; coordination complexes; nanocomposites; Pd–Co alloy electrocatalysts."
+        },
+        {
+          "id": "sk_2",
+          "title": "Research methods: spectroscopic characterization; collaborative computational/DFT interpretation; electrochemical activity and stability studies; pollutant-removal research."
+        },
+        {
+          "id": "sk_3",
+          "title": "Scholarly work: manuscript preparation, conference posters, oral presentations, and collaborative research."
+        }
+      ]
+    },
+    {
+      "id": "sec_awards",
+      "sectionTitle": "Honors and Scholarships",
+      "items": [
+        {
+          "id": "awd_1",
+          "title": "Best Presenter Recognition, Bose Centre Research Presentation Day 2025–2026",
+          "date": "2026"
+        },
+        {
+          "id": "awd_2",
+          "title": "CBET University Scholarship, University of Dhaka",
+          "date": "2021–2024"
+        }
+      ]
+    },
+    {
+      "id": "sec_leadership",
+      "sectionTitle": "Leadership and Service",
+      "items": [
+        {
+          "id": "ldr_1",
+          "title": "General Secretary, Resonance, Dr. Muhammad Shahidullah Hall Chemistry Family, University of Dhaka",
+          "date": "2024–2025"
+        },
+        {
+          "id": "ldr_2",
+          "title": "Organizer/Coordinator, academic workshop on thiazolidinedione derivatives and structure–activity relationships",
+          "date": ""
+        }
+      ]
+    },
+    {
+      "id": "sec_projects",
+      "sectionTitle": "Additional Research Project",
+      "items": [
+        {
+          "id": "proj_1",
+          "title": "Food waste-derived PANI/activated carbon composite for supercapacitor applications. Research and manuscript preparation in progress; results not claimed."
+        }
+      ]
+    },
+    {
+      "id": "sec_references",
+      "sectionTitle": "References",
+      "items": []
+    }
+  ],
+  "hiddenSections": [],
+  "themeColor": "classic",
+  "fontFamily": "times"
+}

@@ -2,6 +2,7 @@
 
 import React, { forwardRef, useRef } from "react";
 import { useResume } from "../app/context/ResumeContext";
+import { formatText } from "../lib/formatText";
 import styles from "./EuropassTemplate.module.css";
 import { Phone, Mail, Link, MapPin } from "lucide-react";
 
@@ -20,7 +21,17 @@ const EuropassTemplate = forwardRef<HTMLDivElement>((props, ref) => {
     activities,
     additional,
     customSections,
+    fontFamily = "arial",
+    fontSize = 100,
   } = data;
+  const fontFamilies: Record<string, string> = {
+    times: "'Times New Roman', Times, Georgia, serif",
+    arial: "Arial, Helvetica, sans-serif",
+    calibri: "Calibri, Candara, Segoe, 'Segoe UI', Arial, sans-serif",
+    georgia: "Georgia, 'Times New Roman', serif",
+  };
+  const currentFont = fontFamilies[fontFamily] || fontFamilies.arial;
+  const fontScale = (fontSize || 100) / 100;
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const Section = ({ title, children }: { title: string; children: React.ReactNode }) => {
@@ -46,25 +57,15 @@ const EuropassTemplate = forwardRef<HTMLDivElement>((props, ref) => {
   const displayName = personalInfo.fullName || `${personalInfo.firstName} ${personalInfo.lastName}`;
 
   return (
-    <div className={styles.resumePage} ref={ref}>
-      <div className={styles.pageDecorationTop}></div>
-      <div className={styles.pageDecorationBottom}></div>
-
-      <table className={styles.printTable}>
-        <thead>
-          <tr>
-            <td>
-              <div className={styles.printSpaceTop}></div>
-            </td>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>
-              {/* Header */}
-              <div className={styles.headerSection}>
-                {/* Profile Picture Upload */}
-                <div className={styles.profilePicContainer} onClick={() => fileInputRef.current?.click()}>
+    <div className={styles.resumePage} ref={ref} style={{ fontFamily: currentFont, zoom: fontScale }}>
+      {/* Header */}
+      <div className={styles.headerSection}>
+                {/* Profile Picture Upload (hidden in PDF/Print if no photo uploaded) */}
+                <div
+                  className={`${styles.profilePicContainer} ${!personalInfo.profilePicture ? styles.noPhotoPrint : ""}`}
+                  data-html2canvas-ignore={!personalInfo.profilePicture ? "true" : undefined}
+                  onClick={() => fileInputRef.current?.click()}
+                >
                   {personalInfo.profilePicture ? (
                     <img src={personalInfo.profilePicture} alt="Profile" className={styles.profilePic} />
                   ) : (
@@ -224,29 +225,29 @@ const EuropassTemplate = forwardRef<HTMLDivElement>((props, ref) => {
                     viewBox="0 0 810 540"
                     width="54"
                     height="36"
-                    style={{ borderRadius: "2px" }}
+                    style={{ borderRadius: "2px", flexShrink: 0 }}
                   >
-                    <rect width="810" height="540" fill="#003399" />
-                    <g fill="#FFCC00" transform="translate(405,270) scale(27)">
-                      <use href="#star" y="-6" />
-                      <use href="#star" y="6" />
-                      <use href="#star" x="-6" />
-                      <use href="#star" x="6" />
-                      <use href="#star" x="-5.196" y="-3" />
-                      <use href="#star" x="5.196" y="3" />
-                      <use href="#star" x="-5.196" y="3" />
-                      <use href="#star" x="5.196" y="-3" />
-                      <use href="#star" x="-3" y="-5.196" />
-                      <use href="#star" x="3" y="5.196" />
-                      <use href="#star" x="-3" y="5.196" />
-                      <use href="#star" x="3" y="-5.196" />
-                    </g>
                     <defs>
                       <path
-                        id="star"
+                        id="eu-star"
                         d="M0-1l.225.69h.726l-.588.428.225.69-.588-.428-.588.428.225-.69-.588-.428h.726z"
                       />
                     </defs>
+                    <rect width="810" height="540" fill="#003399" />
+                    <g fill="#FFCC00" transform="translate(405,270) scale(27)">
+                      <use href="#eu-star" y="-6" />
+                      <use href="#eu-star" y="6" />
+                      <use href="#eu-star" x="-6" />
+                      <use href="#eu-star" x="6" />
+                      <use href="#eu-star" x="-5.196" y="-3" />
+                      <use href="#eu-star" x="5.196" y="3" />
+                      <use href="#eu-star" x="-5.196" y="3" />
+                      <use href="#eu-star" x="5.196" y="-3" />
+                      <use href="#eu-star" x="-3" y="-5.196" />
+                      <use href="#eu-star" x="3" y="5.196" />
+                      <use href="#eu-star" x="-3" y="5.196" />
+                      <use href="#eu-star" x="3" y="-5.196" />
+                    </g>
                   </svg>
                   <span
                     style={{
@@ -566,10 +567,10 @@ const EuropassTemplate = forwardRef<HTMLDivElement>((props, ref) => {
                       {sec.items && sec.items.length > 0 ? (
                         sec.items.map((item) => (
                           <div key={item.id} className={styles.item}>
-                            {item.title && <div className={styles.itemTitle}>{item.title}</div>}
+                            {item.title && <div className={styles.itemTitle}>{formatText(item.title)}</div>}
                             {(item.subtitle || item.date) && (
                               <div className={styles.itemSubheader}>
-                                {item.subtitle && <span>{item.subtitle}</span>}
+                                {item.subtitle && <span>{formatText(item.subtitle)}</span>}
                                 {item.date && <span className={styles.itemDate}>[{item.date}]</span>}
                               </div>
                             )}
@@ -578,13 +579,13 @@ const EuropassTemplate = forwardRef<HTMLDivElement>((props, ref) => {
                                 <span className={styles.bold}>Location:</span> {item.location}
                               </div>
                             )}
-                            {item.description && <div className={styles.infoRow}>{item.description}</div>}
+                            {item.description && <div className={styles.infoRow}>{formatText(item.description)}</div>}
                             {item.bullets && item.bullets.length > 0 && (
                               <ul className={styles.bullets}>
                                 {item.bullets.map((b, i) =>
                                   b.trim() ? (
                                     <li key={i} className={styles.bullet}>
-                                      {b}
+                                      {formatText(b)}
                                     </li>
                                   ) : null
                                 )}
@@ -597,17 +598,6 @@ const EuropassTemplate = forwardRef<HTMLDivElement>((props, ref) => {
                   ))}
                 </>
               )}
-            </td>
-          </tr>
-        </tbody>
-        <tfoot>
-          <tr>
-            <td>
-              <div className={styles.printSpaceBottom}></div>
-            </td>
-          </tr>
-        </tfoot>
-      </table>
     </div>
   );
 });

@@ -1,0 +1,219 @@
+{
+  "themeColor": "navy",
+  "fontFamily": "times",
+  "fontSize": 100,
+  "personalInfo": {
+    "fullName": "MD. SAKIL AHMED",
+    "firstName": "Sakil",
+    "lastName": "Ahmed",
+    "email": "sakil.chem.du@gmail.com",
+    "phone": "+880 1700-000000",
+    "location": "Dhaka, Bangladesh",
+    "linkedin": "https://linkedin.com/in/sakil-ahmed",
+    "googleScholar": "https://scholar.google.com/citations?user=WngqSKwAAAAJ",
+    "researchGate": "https://researchgate.net/profile/Md-Sakil-6",
+    "orcid": "0009-0004-9844-8973",
+    "portfolio": "",
+    "nationality": "Bangladeshi",
+    "aboutMe": "Dedicated researcher specializing in nanomaterials, heterogeneous catalysis, and electrochemical energy conversion with extensive laboratory expertise in synthesis and characterization."
+  },
+  "resumeStrategy": {
+    "researchFocus": [
+      "Heterogeneous Catalysis",
+      "Nanomaterials Synthesis",
+      "Electrochemical Sensing",
+      "Waste-to-Energy Materials"
+    ],
+    "careerGoals": "Aiming to pursue a PhD in Materials Chemistry focusing on sustainable catalytic interfaces."
+  },
+  "education": [
+    {
+      "id": "edu_1",
+      "degree": "Master of Science (M.S.)",
+      "major": "Physical & Materials Chemistry",
+      "institution": "University of Dhaka",
+      "location": "Dhaka, Bangladesh",
+      "date": "2023–2024",
+      "gpa": "3.92 / 4.00",
+      "ranking": "Ranked 2nd out of 65",
+      "thesis": "Waste-Derived Graphene Oxide Nanocomposites for Enhanced Catalytic Applications",
+      "advisor": "Prof. Dr. Mohammad A. Halim",
+      "coursework": "Advanced Surface Chemistry, Nanotechnology, Quantum Chemistry"
+    },
+    {
+      "id": "edu_2",
+      "degree": "Bachelor of Science (B.S.)",
+      "major": "Chemistry",
+      "institution": "University of Dhaka",
+      "location": "Dhaka, Bangladesh",
+      "date": "2018–2022",
+      "gpa": "3.85 / 4.00",
+      "ranking": "First Class First",
+      "thesis": "Spectroscopic Characterization of Novel Metal Complexes",
+      "advisor": "Prof. Dr. Mohammad A. Halim",
+      "coursework": ""
+    }
+  ],
+  "researchExperience": [
+    {
+      "id": "rex_1",
+      "institution": "Nanotechnology & Catalysis Lab, University of Dhaka",
+      "location": "Dhaka, Bangladesh",
+      "role": "Graduate Research Fellow",
+      "date": "2023–Present",
+      "supervisor": "Prof. Dr. Mohammad A. Halim",
+      "bullets": [
+        "Synthesized novel Pd-Co alloy nanoparticles supported on thiolated graphene oxide for direct methanol fuel cells.",
+        "Characterized nanomaterials using XRD, FESEM, HR-TEM, XPS, UV-Vis, FTIR, and Raman spectroscopy.",
+        "Demonstrated a 3.4-fold enhancement in electrochemical durability compared to commercial Pt/C catalysts."
+      ]
+    }
+  ],
+  "selectedPublications": [
+    {
+      "id": "pub_1",
+      "title": "Cubic Pd-Co Alloy Anchored on Waste-Derived Reduced Thiolated Graphene Oxide for Electrochemical Methanol Oxidation",
+      "authors": "**Ahmed, M. S.**, Halim, M. E., & Yasmin, S.",
+      "journal": "RSC Applied Interfaces",
+      "publisher": "Royal Society of Chemistry",
+      "quartile": "Q1",
+      "status": "Published",
+      "date": "2026",
+      "doi": "10.1039/d6lf00197a",
+      "link": "https://doi.org/10.1039/d6lf00197a"
+    },
+    {
+      "id": "pub_2",
+      "title": "Metal-Dependent Coordination Behavior and Biological Activity of H₂Salophen-Based Zr(IV) Complexes",
+      "authors": "Adhara, A. I., **Ahmed, M. S.**, & Uddin, N.",
+      "journal": "Next Materials",
+      "publisher": "Elsevier",
+      "quartile": "Q1",
+      "status": "Published",
+      "date": "2026",
+      "doi": "10.1016/j.nxmate.2026.103026",
+      "link": "https://doi.org/10.1016/j.nxmate.2026.103026"
+    }
+  ],
+  "selectedProjects": [
+    {
+      "id": "proj_1",
+      "name": "High-Efficiency Electrocatalysts for Green Hydrogen Generation",
+      "date": "2024–2025",
+      "fundingOrGrant": "Ministry of Science & Technology Grant (BDT 500,000)",
+      "supervisor": "Prof. Dr. Mohammad A. Halim",
+      "bullets": [
+        "Formulated transition metal phosphide nanocomposites on carbon cloth for overall water splitting.",
+        "Achieved an overpotential of 92 mV at 10 mA/cm² in alkaline electrolyte."
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "id": "exp_1",
+      "company": "Department of Chemistry, University of Dhaka",
+      "location": "Dhaka, Bangladesh",
+      "title": "Teaching Assistant (Physical Chemistry Lab)",
+      "date": "2023–2024",
+      "bullets": [
+        "Instructed over 120 undergraduate students in chemical kinetics, thermodynamics, and potentiometry.",
+        "Maintained chemical inventory and laboratory safety compliance in accordance with standard OSHA guidelines."
+      ]
+    }
+  ],
+  "honorsAwardsScholarships": [
+    {
+      "id": "award_1",
+      "title": "National Science and Technology (NST) Fellowship",
+      "organization": "Ministry of Science and Technology, Government of Bangladesh",
+      "date": "2024",
+      "description": "Awarded for exceptional research proposal in advanced nanomaterials."
+    },
+    {
+      "id": "award_2",
+      "title": "Dean's Award for Academic Excellence",
+      "organization": "Faculty of Science, University of Dhaka",
+      "date": "2023",
+      "description": "Awarded to the top 2% of the graduating class."
+    }
+  ],
+  "standardizedTests": [
+    {
+      "id": "test_1",
+      "testName": "IELTS Academic",
+      "score": "Overall 8.0",
+      "date": "2024",
+      "breakdown": "Listening: 8.5, Reading: 8.5, Speaking: 7.5, Writing: 7.0"
+    },
+    {
+      "id": "test_2",
+      "testName": "GRE General",
+      "score": "326 / 340",
+      "date": "2024",
+      "breakdown": "Quantitative: 168 (90th percentile), Verbal: 158 (78th percentile), AWA: 4.5"
+    }
+  ],
+  "certificationsTraining": [
+    {
+      "id": "cert_1",
+      "title": "Advanced X-ray Diffraction (XRD) & Rietveld Analysis",
+      "organization": "Centre for Advanced Research in Sciences (CARS)",
+      "date": "2024",
+      "description": "Intensive hands-on training on phase identification and crystal structure refinement."
+    }
+  ],
+  "activities": [
+    {
+      "id": "act_1",
+      "organization": "Dhaka University Chemistry Alumni Association (DUCAA)",
+      "location": "Dhaka, Bangladesh",
+      "role": "General Secretary",
+      "date": "2024–Present",
+      "bullets": [
+        "Organized the Annual Chemistry Research Conference with 450+ registered participants."
+      ]
+    }
+  ],
+  "additional": {
+    "technicalSkills": "Electrochemical Workstations (Potentiostat/Galvanostat, EIS, CV, LSV), XRD, FESEM, HR-TEM, XPS, FTIR, UV-Vis, TGA-DSC",
+    "programmingSkills": "Python (Data Analysis, NumPy, Matplotlib), OriginPro, CasaXPS, ChemDraw, Diamond (Crystal Viewer), LaTeX",
+    "laboratorySkills": "Hydrothermal synthesis, sol-gel, chemical vapor deposition (CVD), glovebox inert atmosphere handling",
+    "languages": "English (Fluent / Professional Working), Bengali (Native)",
+    "professionalMemberships": "American Chemical Society (ACS) Student Member, Bangladesh Chemical Society (BCS)",
+    "peerReviewActivities": "Reviewer for RSC Advances, Journal of Materials Chemistry A",
+    "certifications": "",
+    "awards": "",
+    "additionalAcademicStrength": "Strong computational chemistry background (DFT modeling via Gaussian and ORCA)."
+  },
+  "customSections": [
+    {
+      "id": "sec_conferences",
+      "sectionTitle": "Conference Presentations",
+      "items": [
+        {
+          "id": "conf_1",
+          "title": "**Ahmed, M. S.**, & Halim, M. E. *Bimetallic Nanocatalysts for Sustainable Energy Applications*. International Conference on Advanced Functional Materials (ICAFM), Dhaka.",
+          "date": "Nov 2024"
+        }
+      ]
+    },
+    {
+      "id": "sec_references",
+      "sectionTitle": "References",
+      "items": [
+        {
+          "id": "ref_1",
+          "title": "Prof. Dr. Mohammad A. Halim",
+          "subtitle": "Professor, Department of Chemistry, University of Dhaka",
+          "description": "Email: halim.chem@du.ac.bd | Phone: +880 1711-000000"
+        },
+        {
+          "id": "ref_2",
+          "title": "Prof. Dr. Syeda Sultana",
+          "subtitle": "Chairperson, Department of Chemistry, University of Dhaka",
+          "description": "Email: sultana.chair@du.ac.bd | Phone: +880 1712-000000"
+        }
+      ]
+    }
+  ]
+}

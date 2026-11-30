@@ -61,35 +61,30 @@
 
 @media print {
   @page {
-    margin: 0;
+    size: letter portrait;
+    margin: 0.5in 0.75in;
   }
   .resumePage {
-    box-shadow: none;
-    margin: 0;
-    padding: 0 0.75in;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 0 !important;
   }
-}
-
-.printTable {
-  width: 100%;
-  max-width: 100%;
-  table-layout: fixed;
-  border-collapse: collapse;
-}
-
-.printTable td {
-  word-break: break-word;
-  overflow-wrap: break-word;
-  max-width: 100%;
-}
-
-.printSpaceTop, .printSpaceBottom {
-  height: 0;
-}
-
-@media print {
-  .printSpaceTop, .printSpaceBottom {
-    height: 0.6in;
+  .sectionTitle {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+  .item,
+  .activityItem,
+  .referenceItem,
+  .educationItem,
+  .experienceItem,
+  .projectItem,
+  .publicationItem {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
   }
 }
 
@@ -163,21 +158,53 @@
 .itemHeader {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: flex-start;
   font-size: 14.5px;
   margin-bottom: 2px;
   word-break: break-word;
 }
 
 .itemTitle {
+  flex: 1;
+  min-width: 0;
+  padding-right: 12px;
   font-weight: 700;
   color: var(--header-color);
 }
 
 .itemDate {
+  flex-shrink: 0;
+  white-space: nowrap;
+  text-align: right;
   font-weight: 600;
   color: #475569;
   font-size: 13.5px;
+  margin-left: 12px;
+}
+
+.bulletRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 4px;
+  font-size: 14px;
+  line-height: 1.35;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.bulletSymbol {
+  width: 15px;
+  flex-shrink: 0;
+  text-align: left;
+  color: var(--primary-accent);
+}
+
+.bulletBody {
+  flex: 1;
+  min-width: 0;
+  padding-right: 12px;
+  word-break: break-word;
 }
 
 .itemSubheader {

@@ -2,12 +2,21 @@
 
 import React, { forwardRef } from "react";
 import { useResume } from "../app/context/ResumeContext";
+import { formatText } from "../lib/formatText";
 import styles from "./ModernTemplate.module.css";
+
+const fontFamilies: Record<string, string> = {
+  times: "'Times New Roman', Times, Georgia, serif",
+  arial: "Arial, Helvetica, sans-serif",
+  calibri: "Calibri, Candara, Segoe, 'Segoe UI', Arial, sans-serif",
+  georgia: "Georgia, 'Times New Roman', serif",
+};
 
 const ModernTemplate = forwardRef<HTMLDivElement>((props, ref) => {
   const { data } = useResume();
   const {
     personalInfo,
+    resumeStrategy,
     education,
     researchExperience,
     experience,
@@ -19,25 +28,19 @@ const ModernTemplate = forwardRef<HTMLDivElement>((props, ref) => {
     activities,
     additional,
     customSections,
+    fontFamily = "times",
+    fontSize = 100,
   } = data;
+
+  const currentFont = fontFamilies[fontFamily] || fontFamilies.times;
+  const fontScale = (fontSize || 100) / 100;
 
   const displayName = personalInfo.fullName || `${personalInfo.firstName} ${personalInfo.lastName}`;
 
   return (
-    <div className={styles.resumePage} ref={ref}>
-      <table className={styles.printTable}>
-        <thead>
-          <tr>
-            <td>
-              <div className={styles.printSpaceTop}></div>
-            </td>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>
-              {/* Header */}
-              <div className={styles.header}>
+    <div className={styles.resumePage} ref={ref} style={{ fontFamily: currentFont, zoom: fontScale }}>
+      {/* Header */}
+      <div className={styles.header}>
                 <h1 className={styles.name}>{displayName}</h1>
                 <p className={styles.contactInfo}>
                   {personalInfo.location}
@@ -137,7 +140,17 @@ const ModernTemplate = forwardRef<HTMLDivElement>((props, ref) => {
                         )}
                         {edu.thesis && (
                           <li className={styles.bullet}>
-                            <span className={styles.bold}>Thesis:</span> "{edu.thesis}"{edu.advisor && ` (Advisor: ${edu.advisor})`}.
+                            {edu.thesis.toLowerCase().startsWith("thesis:") || edu.thesis.toLowerCase().startsWith("project:") ? (
+                              <>
+                                <span className={styles.bold}>{edu.thesis.slice(0, edu.thesis.indexOf(":") + 1)}</span>
+                                {edu.thesis.slice(edu.thesis.indexOf(":") + 1)}
+                              </>
+                            ) : (
+                              <>
+                                <span className={styles.bold}>Thesis:</span> "{edu.thesis}"
+                              </>
+                            )}
+                            {edu.advisor && ` (Advisor: ${edu.advisor})`}.
                           </li>
                         )}
                         {edu.coursework && (
@@ -148,6 +161,16 @@ const ModernTemplate = forwardRef<HTMLDivElement>((props, ref) => {
                       </ul>
                     </div>
                   ))}
+                </div>
+              )}
+
+              {/* Research Interests */}
+              {resumeStrategy?.researchFocus && resumeStrategy.researchFocus.length > 0 && (
+                <div className={styles.section}>
+                  <h2 className={styles.sectionTitle}>Research Interests</h2>
+                  <p className={styles.paragraph}>
+                    {resumeStrategy.researchFocus.join(", ")}
+                  </p>
                 </div>
               )}
 
@@ -201,7 +224,23 @@ const ModernTemplate = forwardRef<HTMLDivElement>((props, ref) => {
                         {pub.publisher && `, Published by ${pub.publisher}`}
                         {pub.quartile && ` [${pub.quartile}]`}
                         {pub.status && ` (${pub.status})`}
-                        {pub.doi && ` | DOI: ${pub.doi}`}
+                        {pub.doi && (
+                          <>
+                            {" | DOI: "}
+                            <a
+                              href={
+                                pub.doi.startsWith("http")
+                                  ? pub.doi
+                                  : `https://doi.org/${pub.doi.replace(/^doi:\s*/i, "").trim()}`
+                              }
+                              target="_blank"
+                              rel="noreferrer"
+                              style={{ color: "#0000ee", textDecoration: "underline" }}
+                            >
+                              {pub.doi.replace(/^doi:\s*/i, "").trim()}
+                            </a>
+                          </>
+                        )}
                       </li>
                     ))}
                   </ul>
@@ -394,56 +433,77 @@ const ModernTemplate = forwardRef<HTMLDivElement>((props, ref) => {
               {/* Dynamic Custom Sections */}
               {customSections && customSections.length > 0 && (
                 <>
-                  {customSections.map((sec) => (
-                    <div key={sec.id} className={styles.section}>
-                      <h2 className={styles.sectionTitle}>{sec.sectionTitle}</h2>
-                      {sec.items && sec.items.length > 0 ? (
-                        sec.items.map((item) => (
-                          <div key={item.id} className={styles.item}>
-                            {(item.title || item.date) && (
-                              <div className={styles.itemHeader}>
-                                {item.title && <span className={styles.itemTitle}>{item.title}</span>}
-                                {item.date && <span className={styles.itemDate}>{item.date}</span>}
-                              </div>
-                            )}
-                            {(item.subtitle || item.location) && (
-                              <div className={styles.itemSubheader}>
-                                {item.subtitle && <span>{item.subtitle}</span>}
-                                {item.location && <span>{item.location}</span>}
-                              </div>
-                            )}
-                            {item.description && (
-                              <p className={styles.paragraph}>{item.description}</p>
-                            )}
-                            {item.bullets && item.bullets.length > 0 && (
-                              <ul className={styles.bullets}>
-                                {item.bullets.map((b, idx) =>
-                                  b.trim() ? (
-                                    <li key={idx} className={styles.bullet}>
-                                      {b}
-                                    </li>
-                                  ) : null
-                                )}
-                              </ul>
-                            )}
-                          </div>
-                        ))
-                      ) : null}
-                    </div>
-                  ))}
+                  {customSections.map((sec) => {
+                    const isRef = sec.sectionTitle.toLowerCase().includes("reference");
+                    const isPlain =
+                      sec.sectionTitle.toLowerCase().includes("programming skill") ||
+                      sec.sectionTitle.toLowerCase().includes("research interest");
+
+                    return (
+                      <div key={sec.id} className={styles.section}>
+                        <h2 className={styles.sectionTitle}>{sec.sectionTitle}</h2>
+                        {isRef ? (
+                          sec.items.map((item) => (
+                            <div key={item.id} className={styles.item} style={{ marginBottom: "8px" }}>
+                              <div style={{ fontWeight: "bold" }}>{formatText(item.title)}</div>
+                              {item.subtitle && <div>{formatText(item.subtitle)}</div>}
+                              {item.description && <div>{formatText(item.description)}</div>}
+                            </div>
+                          ))
+                        ) : isPlain ? (
+                          sec.items.map((item) => (
+                            <p key={item.id} className={styles.paragraph}>
+                              {formatText(item.title)}
+                              {item.description && ` ${item.description}`}
+                            </p>
+                          ))
+                        ) : (
+                          sec.items &&
+                          sec.items.length > 0 && (
+                            <div>
+                              {sec.items.map((item) => (
+                                <div key={item.id} className={styles.bulletRow}>
+                                  <span className={styles.bulletSymbol}>•</span>
+                                  <div className={styles.bulletBody}>
+                                    {formatText(item.title)}
+                                    {item.subtitle && (
+                                      <div style={{ fontStyle: "italic", marginTop: "1px" }}>
+                                        {formatText(item.subtitle)}
+                                      </div>
+                                    )}
+                                    {item.description && (
+                                      <div style={{ marginTop: "1px" }}>{formatText(item.description)}</div>
+                                    )}
+                                    {item.bullets && item.bullets.length > 0 && (
+                                      <ul className={styles.bullets}>
+                                        {item.bullets.map((b, idx) =>
+                                          b.trim() ? (
+                                            <li key={idx} className={styles.bullet}>
+                                              {formatText(b)}
+                                            </li>
+                                          ) : null
+                                        )}
+                                      </ul>
+                                    )}
+                                  </div>
+                                  {(item.date || item.location) && (
+                                    <div className={styles.itemDate}>
+                                      {item.date && <div>{item.date}</div>}
+                                      {item.location && (
+                                        <div style={{ fontSize: "13.5px" }}>{item.location}</div>
+                                      )}
+                                    </div>
+                                  )}
+                                </div>
+                              ))}
+                            </div>
+                          )
+                        )}
+                      </div>
+                    );
+                  })}
                 </>
               )}
-            </td>
-          </tr>
-        </tbody>
-        <tfoot>
-          <tr>
-            <td>
-              <div className={styles.printSpaceBottom}></div>
-            </td>
-          </tr>
-        </tfoot>
-      </table>
     </div>
   );
 });

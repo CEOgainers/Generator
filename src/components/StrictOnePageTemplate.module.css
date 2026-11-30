@@ -1,0 +1,252 @@
+.resumePage {
+  width: 8.5in;
+  min-height: 11in;
+  padding: 0.35in 0.55in;
+  background-color: #ffffff;
+  color: #000000;
+  font-family: 'Times New Roman', Times, Georgia, serif;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  margin: 0 auto;
+  box-sizing: border-box;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  line-height: 1.25;
+  overflow: visible !important; /* NEVER slice text in half */
+  position: relative;
+}
+
+@media print {
+  @page {
+    size: letter portrait;
+    margin: 0.35in 0.55in;
+  }
+  .resumePage {
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+  .bulletRow,
+  .numberedRow,
+  .item,
+  .sectionTitle {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+}
+
+.scaleBadge {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  font-size: 11px;
+  font-family: sans-serif;
+  padding: 2px 6px;
+  color: #475569;
+  user-select: none;
+}
+
+@media print {
+  .scaleBadge {
+    display: none !important;
+  }
+}
+
+.innerContent {
+  width: 100%;
+  box-sizing: border-box;
+  transform-origin: top center;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 6px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.name {
+  font-size: 21px;
+  font-weight: bold;
+  text-align: center;
+  margin: 0 0 2px 0;
+  color: #000000;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.contactLine {
+  font-size: 12px;
+  margin: 0 0 2px 0;
+  color: #000000;
+  line-height: 1.25;
+}
+
+.linksLine {
+  font-size: 12px;
+  margin: 0;
+  color: #000000;
+  line-height: 1.25;
+}
+
+.linkItem {
+  color: #0000ee !important;
+  text-decoration: underline !important;
+}
+
+.section {
+  margin-top: 6px;
+  margin-bottom: 4px;
+  width: 100%;
+  box-sizing: border-box;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.sectionTitle {
+  font-size: 13.5px;
+  font-weight: bold;
+  border-bottom: 1.3px solid #000000;
+  margin: 0 0 4px 0;
+  padding-bottom: 1px;
+  break-after: avoid;
+  page-break-after: avoid;
+  letter-spacing: 0.2px;
+}
+
+.item {
+  margin-bottom: 4px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.rowBetween {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 12.5px;
+  line-height: 1.25;
+}
+
+.boldTitle {
+  font-weight: bold;
+  font-size: 12.5px;
+}
+
+.dateText {
+  font-size: 12.5px;
+  font-weight: bold;
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-align: right;
+  margin-left: 8px;
+}
+
+.subText {
+  font-size: 12px;
+}
+
+.detailText {
+  font-size: 12px;
+  margin: 1px 0 0 0;
+  line-height: 1.25;
+}
+
+.bold {
+  font-weight: bold;
+}
+
+.bulletList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bulletRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2px;
+  font-size: 12px;
+  line-height: 1.25;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.bulletSymbol {
+  width: 13px;
+  flex-shrink: 0;
+  text-align: left;
+}
+
+.bulletBody {
+  flex: 1;
+  min-width: 0;
+  padding-right: 8px;
+  word-break: break-word;
+}
+
+.numberedRow {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 3px;
+  font-size: 12px;
+  line-height: 1.25;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.numberPrefix {
+  width: 16px;
+  flex-shrink: 0;
+  font-weight: bold;
+}
+
+.numberedBody {
+  flex: 1;
+  min-width: 0;
+}
+
+.bulletDateCol {
+  flex-shrink: 0;
+  text-align: right;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: bold;
+  margin-left: 8px;
+}
+
+.referencesGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 3px;
+  font-size: 11.5px;
+  line-height: 1.22;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.refCard {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.refName {
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.plainText {
+  font-size: 12px;
+  margin: 0 0 2px 0;
+  line-height: 1.25;
+}

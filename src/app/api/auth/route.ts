@@ -4,8 +4,8 @@ export async function POST(request: Request) {
   try {
     const { email, password } = await request.json();
 
-    const envPassword = process.env.SYSTEM_PASSWORD || 'iamgainer123';
-    const envEmail = process.env.SYSTEM_EMAIL || 'gaiersfuture@gmail.com';
+    const envPassword = process.env.SYSTEM_PASSWORD || 'RakibAponVaiVai';
+    const envEmail = process.env.SYSTEM_EMAIL || 'service.for.gainers@gmail.com';
 
     if (email === envEmail && password === envPassword) {
       // Create a simple token to store in the cookie

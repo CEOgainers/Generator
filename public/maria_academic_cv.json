@@ -1,0 +1,399 @@
+{
+  "themeColor": "classic",
+  "fontFamily": "times",
+  "fontSize": 100,
+  "personalInfo": {
+    "fullName": "MARIA MEHEDY URME",
+    "firstName": "Maria Mehedy",
+    "lastName": "Urme",
+    "email": "mariamehedy@gmail.com",
+    "phone": "+880 1706377114",
+    "location": "77/1, Monipuri Para, Farmgate -1215, Dhaka, Bangladesh",
+    "linkedin": "https://www.linkedin.com/in/maria-mehedy-385261211/",
+    "googleScholar": "",
+    "researchGate": "",
+    "orcid": "",
+    "portfolio": "",
+    "nationality": "Bangladeshi",
+    "profilePicture": "",
+    "aboutMe": "Dedicated Computer Science educator and researcher specializing in Smart Agriculture, IoT telemetry, and cyber-physical systems. Currently serving as Lecturer and Academic Coordinator at the State University of Bangladesh, leading academic administration, curriculum scheduling, and application-driven student research. Published researcher with demonstrated achievements in automated precision agriculture, closed-loop hydroponics, explainable AI (XAI), and resilient embedded systems."
+  },
+  "resumeStrategy": {
+    "researchFocus": [
+      "Smart Agriculture & Agri-IoT Telemetry",
+      "Embedded Systems & LoRaWAN Automation",
+      "Explainable AI (XAI) & IoT Cybersecurity",
+      "Adversarial Defense in Robot Operating Systems (ROS)"
+    ],
+    "careerGoals": "Aiming to pursue higher doctoral research in Computer Science & Engineering, advancing resilient Agri-IoT infrastructure and intelligent cyber-physical systems."
+  },
+  "education": [
+    {
+      "id": "edu_1",
+      "degree": "M.Sc. in Computer Science and Engineering",
+      "major": "Computer Science & Engineering",
+      "institution": "University of Dhaka",
+      "location": "Dhaka, Bangladesh",
+      "date": "2023–2025",
+      "gpa": "CGPA: 3.52 / 4.00",
+      "ranking": "",
+      "thesis": "Smart Agricultural Monitoring Architectures and Telemetry Cybersecurity",
+      "advisor": "Prof. Dr. Mosaddek Hossain Kamal",
+      "coursework": "Advanced IoT Architectures, Cyber-Physical Systems, Machine Learning, Network Security"
+    },
+    {
+      "id": "edu_2",
+      "degree": "B.Sc. in Computer Science and Engineering",
+      "major": "Computer Science & Engineering",
+      "institution": "Bangladesh Army University of Science & Technology (BAUST)",
+      "location": "Saidpur, Bangladesh",
+      "date": "2019–2022",
+      "gpa": "CGPA: 3.46 / 4.00",
+      "ranking": "",
+      "thesis": "Smart Irrigation System using LoRaWAN Technology",
+      "advisor": "Taher Muhammad Mahadee (Assistant Professor)",
+      "coursework": "Embedded Systems, Microprocessors, Database Systems, Data Structures & Algorithms"
+    }
+  ],
+  "experience": [
+    {
+      "id": "exp_1",
+      "company": "Department of CSE, State University of Bangladesh",
+      "location": "Dhaka, Bangladesh",
+      "title": "Lecturer & Academic Coordinator (Full-Time)",
+      "date": "September 2025–Present",
+      "bullets": [
+        "Serving as a full-time faculty member and Academic Coordinator, directing departmental academic administration, curriculum scheduling, and student welfare initiatives.",
+        "Managing course distribution, examination moderation, and faculty-student liaison administration to ensure strict academic compliance and quality assurance.",
+        "Delivering core Computer Science courses and integrating Smart Agriculture, IoT automation, and computational modeling into project-based learning curricula.",
+        "Mentoring undergraduate students in applied research methodologies, capstone projects, and competitive technology challenges."
+      ]
+    },
+    {
+      "id": "exp_2",
+      "company": "Institute of Energy, University of Dhaka",
+      "location": "Dhaka, Bangladesh",
+      "title": "Teaching Assistant (Part-Time)",
+      "date": "December 2024–August 2025",
+      "bullets": [
+        "Conducted specific laboratory and lecture modules while mentoring M.Sc. students in research methodology, experimental design, and technical writing.",
+        "Supported faculty members in student evaluations, curriculum organization, and research publication guidance."
+      ]
+    },
+    {
+      "id": "exp_3",
+      "company": "UNDP, Aspire to Innovate (a2i)",
+      "location": "Dhaka, Bangladesh",
+      "title": "Innovator & Researcher",
+      "date": "June 2022–June 2023",
+      "bullets": [
+        "Developed and piloted sustainable innovations (IoT prototype: 85% reliability; biodegradable sanitary napkins: 60% faster decomposition) under UNDP’s SID CHT project, authoring 3 policy-informing technical reports.",
+        "Trained 300+ rural beneficiaries across 15+ interactive workshops in Chittagong Hill Tracts on appropriate technology adoption and community-driven sustainability."
+      ]
+    }
+  ],
+  "researchExperience": [
+    {
+      "id": "rex_1",
+      "institution": "Department of Computer Science & Engineering, University of Dhaka",
+      "location": "Dhaka, Bangladesh",
+      "role": "ICT Division Graduate Research Fellow",
+      "date": "2023–June 2025",
+      "supervisor": "Prof. Dr. Mosaddek Hossain Kamal",
+      "bullets": [
+        "Awarded competitive national research fellowship by the Government of Bangladesh to develop next-generation Agri-IoT telemetry and cyber-physical monitoring systems.",
+        "Designed and evaluated closed-loop hydroponic and precision irrigation sensor architectures with automated pH and nutrient telemetry.",
+        "Investigated explainable ensemble learning on encrypted MQTT telemetry features for real-time cyber attack and intrusion detection."
+      ]
+    }
+  ],
+  "selectedPublications": [
+    {
+      "id": "pub_1",
+      "title": "Diag-Tactics Arena: A Comparative Study of Minimax and Alpha-Beta Pruning Under Dynamic Hazard Constraints in a Diagonal-Win Board Game",
+      "authors": "**Maria Mehedy Urme**, et al.",
+      "journal": "2026 IEEE 3rd COMPAS Conference",
+      "publisher": "IEEE",
+      "quartile": "Conference",
+      "status": "Accepted",
+      "date": "2026",
+      "doi": "",
+      "link": ""
+    },
+    {
+      "id": "pub_2",
+      "title": "A Mission for Sustainability and Women’s Health",
+      "authors": "**Maria Mehedy Urme**",
+      "journal": "The Daily Star (Lifestyle Edition, p. 6)",
+      "publisher": "The Daily Star",
+      "quartile": "Invited Feature",
+      "status": "Published",
+      "date": "March 7, 2023",
+      "doi": "",
+      "link": ""
+    },
+    {
+      "id": "pub_3",
+      "title": "Designing and Implementation of Low-Cost DTMF Based Remotely Controlled Irrigation System with Interactive Voice Response in Bangladesh",
+      "authors": "**Maria Mehedy Urme**, et al.",
+      "journal": "IJSAB International, vol. 18(1), pp. 63-72",
+      "publisher": "IJSAB International",
+      "quartile": "Peer-Reviewed Journal",
+      "status": "Published",
+      "date": "2023",
+      "doi": "10.5281/zenodo.7534982",
+      "link": "https://zenodo.org/records/7534982"
+    },
+    {
+      "id": "pub_4",
+      "title": "Design and Development of a Low-Cost IoT-Based Smart Kitchen Safety and Automation System",
+      "authors": "**Maria Mehedy Urme**, et al.",
+      "journal": "IEEE CSDE 2026 (Paper ID: ieee-csde_5104)",
+      "publisher": "IEEE",
+      "quartile": "Conference",
+      "status": "Accepted",
+      "date": "2026",
+      "doi": "",
+      "link": ""
+    },
+    {
+      "id": "pub_5",
+      "title": "A Modular Distributed IoT Architecture for Closed-Loop Hydroponic Monitoring and Control with Image-Based Plant Observation",
+      "authors": "**Maria Mehedy Urme**, et al.",
+      "journal": "IEEE CSDE 2026 (Paper ID: ieee-csde_5108)",
+      "publisher": "IEEE",
+      "quartile": "Conference",
+      "status": "Accepted",
+      "date": "2026",
+      "doi": "",
+      "link": ""
+    },
+    {
+      "id": "pub_6",
+      "title": "Explainable Ensemble Learning on Encrypted MQTT Features: A Privacy-Utility Trade-off Analysis for IoT Intrusion Detection",
+      "authors": "**Maria Mehedy Urme**, et al.",
+      "journal": "29th International Conference on Computer and Information Technology (ICCIT 2026)",
+      "publisher": "IEEE",
+      "quartile": "Under Review",
+      "status": "Under Review",
+      "date": "2026",
+      "doi": "",
+      "link": ""
+    },
+    {
+      "id": "pub_7",
+      "title": "Evaluating the Robustness of READ-Based Adversarial Attack Detection in Robot Operating System Intrusion Detection Under Adaptive Gray-Box and White-Box Attacks",
+      "authors": "**Maria Mehedy Urme**, et al.",
+      "journal": "2027 7th International Conference on Electrical Engineering and Information & Communication Technology (ICEEICT 2027)",
+      "publisher": "IEEE",
+      "quartile": "Under Review",
+      "status": "Under Review",
+      "date": "2027",
+      "doi": "",
+      "link": ""
+    }
+  ],
+  "selectedProjects": [
+    {
+      "id": "proj_1",
+      "name": "IoT-Based Smart Monitoring System: Automated Attendance & Database Telemetry",
+      "date": "Dec 2022–Mar 2023",
+      "fundingOrGrant": "Department of CSE, BAUST",
+      "supervisor": "Taher Muhammad Mahdee (Assistant Professor, CSE, BAUST)",
+      "bullets": [
+        "Led team of developers in engineering an automated RFID and biometric authentication system, reducing manual record-keeping by 80%.",
+        "Deployed ultrasonic sensor arrays for dynamic occupancy tracking, achieving 95% spatial occupancy detection accuracy.",
+        "Built responsive MySQL backend integration with ESP32 microcontrollers for real-time institutional telemetry."
+      ]
+    },
+    {
+      "id": "proj_2",
+      "name": "Workstation Android Platform: Service Provider–Consumer Matching Architecture",
+      "date": "Jul 2022–Sep 2022",
+      "fundingOrGrant": "bdapps National Hackathon Finalist Project",
+      "supervisor": "",
+      "bullets": [
+        "Architected scalable full-stack mobile application with Firebase backend, featuring 15+ on-demand service categories.",
+        "Implemented real-time messaging pipeline handling 200+ daily service requests with automated dispatch matching algorithms."
+      ]
+    }
+  ],
+  "honorsAwardsScholarships": [
+    {
+      "id": "award_1",
+      "title": "ICT Division Research Fellowship (Master’s Level)",
+      "organization": "Government of Bangladesh",
+      "date": "2023–June 2025",
+      "description": "Awarded competitive national fellowship (1st round, 2023-24 fiscal year) as 1 of 15 selected recipients nationwide to fund graduate research in Smart Agricultural IoT systems at University of Dhaka."
+    },
+    {
+      "id": "award_2",
+      "title": "Champion: Digital Innovation Challenge (Women in Tech)",
+      "organization": "Women in Digital",
+      "date": "2023",
+      "description": "National champion for engineering IoT-based healthcare distribution solutions; led team to prototype a smart automated dispensing vending unit."
+    },
+    {
+      "id": "award_3",
+      "title": "Nirbhaya Award for Contribution in Digital Era",
+      "organization": "The Daily Star & UNDP",
+      "date": "2023",
+      "description": "Honored for designing digital awareness campaigns combining technology, public health, and social advocacy."
+    },
+    {
+      "id": "award_4",
+      "title": "Champion: CHT Innovation Challenge",
+      "organization": "UNDP & a2i Innovation Lab",
+      "date": "2022",
+      "description": "Won top prize for innovating biodegradable sanitary materials for Chittagong Hill Tracts communities; deployed across 15+ rural villages reaching 2,000+ residents."
+    },
+    {
+      "id": "award_5",
+      "title": "National Hackathon Finalist & Best Campus App Concept",
+      "organization": "bdapps & ICT Division",
+      "date": "2022",
+      "description": "Ranked 4th regionally (Rajshahi/Rangpur) and advanced to national finals with campus service-matching platform 'Workstation'."
+    },
+    {
+      "id": "award_6",
+      "title": "Environment Olympiad Medalist",
+      "organization": "National Environment Olympiad",
+      "date": "2020",
+      "description": "Bronze medalist for bio-waste management system utilizing black soldier flies; showcased at University of Dhaka sustainability symposium."
+    }
+  ],
+  "standardizedTests": [],
+  "certificationsTraining": [
+    {
+      "id": "cert_1",
+      "title": "Cybersecurity & Ethical Hacking Training",
+      "organization": "Youth in Digital Awareness (YDA)",
+      "date": "2020",
+      "description": "Assembled and mentored 8-member national cybersecurity team and designed training modules on ethical hacking for 120+ participants."
+    },
+    {
+      "id": "cert_2",
+      "title": "STEM Educator Certification",
+      "organization": "British Council",
+      "date": "2021",
+      "description": "Delivered programming and computational fundamentals to underrepresented youth; designed modules on AI literacy and data visualization."
+    }
+  ],
+  "activities": [
+    {
+      "id": "act_1",
+      "organization": "Department of CSE, State University of Bangladesh",
+      "location": "Dhaka, Bangladesh",
+      "role": "Academic Coordinator",
+      "date": "2025–Present",
+      "bullets": [
+        "Directing academic scheduling, examination committee operations, and faculty-student administrative liaison."
+      ]
+    },
+    {
+      "id": "act_2",
+      "organization": "English Language Club, BAUST",
+      "location": "Saidpur, Bangladesh",
+      "role": "General Secretary",
+      "date": "2021–2022",
+      "bullets": [
+        "Managed organizational governance, communication workshops, and inter-university public speaking tournaments."
+      ]
+    },
+    {
+      "id": "act_3",
+      "organization": "Digital’s 'Make it Happen' Webinar Series",
+      "location": "Dhaka, Bangladesh",
+      "role": "Lead Organizer & Host",
+      "date": "2021",
+      "bullets": [
+        "Orchestrated 4-day international virtual conference for 300+ attendees across 7 technical tracks (AI, Cybersecurity, IoT)."
+      ]
+    },
+    {
+      "id": "act_4",
+      "organization": "HUAWEI Future of Mobile Apps Summit",
+      "location": "Dhaka, Bangladesh",
+      "role": "Event Host & Panel Moderator",
+      "date": "2022",
+      "bullets": [
+        "Moderated high-level panels with industry executives on mobile computing trends, 5G architectures, and edge deployment."
+      ]
+    },
+    {
+      "id": "act_5",
+      "organization": "BAUST Debating Society",
+      "location": "Saidpur, Bangladesh",
+      "role": "Exclusive Member & Debater",
+      "date": "2020–2021",
+      "bullets": [
+        "Represented university in national parliamentary debate championships, sharpening critical thinking and analytical advocacy."
+      ]
+    }
+  ],
+  "additional": {
+    "technicalSkills": "Smart Agriculture & Agri-IoT Telemetry, LoRaWAN Networks, Precision Irrigation, Closed-Loop Hydroponics, Sensor Interfacing (Soil Moisture, NPK, pH, Ultrasonic, DHT, RFID), Embedded Systems Prototyping (ESP32, Arduino, Raspberry Pi), MQTT Protocols, Computer Vision (OpenCV, Image-Based Plant Observation), Robot Operating System (ROS), Cyber-Physical Security, Machine Learning (Ensemble Classifiers, XAI)",
+    "programmingSkills": "Python, C, C++, Java, SQL (MySQL), HTML5/CSS3/JavaScript, LaTeX, MATLAB, Arduino C, Firebase",
+    "laboratorySkills": "Hardware circuit design, breadboarding, micro-soldering, telemetry sensor calibration, embedded firmware debugging, hydroponic nutrient circulation framework design",
+    "languages": "Bangla (Native), English (Professional Working Proficiency), Hindi (Conversational Proficiency)",
+    "professionalMemberships": "IEEE Student Member, Women in Digital (WID), BAUST Debating Society",
+    "peerReviewActivities": "Student Reviewer & Technical Session Contributor for IEEE CSDE and regional tech symposiums",
+    "certifications": "STEM Virtual Educator (British Council), Cybersecurity Trainer (YDA)",
+    "awards": "ICT Division Research Fellowship (2023–2025), Champion at Women in Digital Challenge (2023), Champion at CHT Innovation Challenge (2022), Nirbhaya Award (2023)",
+    "additionalAcademicStrength": "Strong interdisciplinary research and teaching background bridging Computer Science & Engineering (CSE) with Smart Agricultural IoT Systems. Core competencies include: Smart Agriculture & Precision Farming Automation, LoRaWAN & ESP32 Embedded Telemetry, Closed-Loop Hydroponic Monitoring, IoT Network Protocols (MQTT, DTMF/IVR), Machine Learning & Explainable AI (XAI) for Intrusion Detection, Adversarial Attack Defense in Robot Operating Systems (ROS), Algorithm Design & Game Theory (Minimax/Alpha-Beta Pruning), and Academic Administration & Curriculum Coordination."
+  },
+  "customSections": [
+    {
+      "id": "sec_research_innovations",
+      "sectionTitle": "Research & Innovations",
+      "items": [
+        {
+          "id": "res_inn_1",
+          "title": "**IoT-Based Smart Low-Cost Vending Machine** (Women In Digital | Category: Embedded Systems)",
+          "subtitle": "Sole inventor of mechanical design and Arduino-based control logic",
+          "description": "Developed a sub-software-controlled automated dispensing unit integrated with facial recognition authentication for sanitary product accessibility.",
+          "date": "2023"
+        },
+        {
+          "id": "res_inn_2",
+          "title": "**Shuddhi Biodegradable Sanitary Napkin** (UNDP Canada & a2i Innovation Lab)",
+          "subtitle": "Material formulation lead and patent-pending design",
+          "description": "Engineered banana fiber-potato starch composite with 98% biodegradability; conducted field trials with 150+ rural/indigenous women yielding 87% comfort approval.",
+          "date": "2022–2023"
+        },
+        {
+          "id": "res_inn_3",
+          "title": "**Hydroponic Leafy Green Cultivation** (Supervised by Dr. Kazi M.A. Haque, HOD, Arts & Sciences)",
+          "subtitle": "Designed nutrient circulation framework and IoT telemetry",
+          "description": "Pioneered IoT-enabled pH and electrical conductivity monitoring system (±0.3 accuracy), achieving 40% faster plant growth compared to traditional soil farming.",
+          "date": "2021"
+        },
+        {
+          "id": "res_inn_4",
+          "title": "**Black Soldier Fly Food Waste Recycling** (National Environment Olympiad 2020)",
+          "subtitle": "Co-developed larvae growth optimization algorithm",
+          "description": "Achieved 75% waste-to-protein conversion in 14-day cycles; deployed modular system processing 50kg/day organic urban waste.",
+          "date": "2020"
+        }
+      ]
+    },
+    {
+      "id": "sec_references",
+      "sectionTitle": "References",
+      "items": [
+        {
+          "id": "ref_1",
+          "title": "Dr. Mosaddek Hossain Kamal",
+          "subtitle": "Professor, Department of Computer Science & Engineering, University of Dhaka",
+          "description": "Email: tushar@du.ac.bd | Phone: +880-1700766184 | Relationship: Thesis Supervisor (M.Sc., DU)"
+        },
+        {
+          "id": "ref_2",
+          "title": "Taher Muhammad Mahadee",
+          "subtitle": "Assistant Professor, Computer Science & Engineering, Bangladesh Army University of Science & Technology (BAUST)",
+          "description": "Email: t.mahdee@gmail.com | Phone: +880-1769662717 | Relationship: Supervisor (B.Sc., BAUST)"
+        }
+      ]
+    }
+  ]
+}

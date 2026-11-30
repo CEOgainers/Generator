@@ -1,0 +1,365 @@
+{
+  "resumeStrategy": {
+    "targetCountries": [],
+    "targetPrograms": [],
+    "researchFocus": [
+      "Machine Learning",
+      "XAI",
+      "Health Statistics",
+      "Air pollution"
+    ],
+    "careerGoals": "",
+    "resumeType": "Academic Research Curriculum Vitae",
+    "pageTarget": "3 pages",
+    "maximumPageLimit": "3 pages"
+  },
+  "personalInfo": {
+    "firstName": "Shah Tania",
+    "lastName": "Akter Sujana",
+    "fullName": "Shah Tania Akter Sujana",
+    "email": "",
+    "phone": "+8801773-009448",
+    "location": "Rangpur, Bangladesh",
+    "linkedin": "https://www.linkedin.com",
+    "googleScholar": "https://scholar.google.com",
+    "researchGate": "https://www.researchgate.net",
+    "orcid": "https://orcid.org",
+    "portfolio": "",
+    "nationality": "Bangladeshi",
+    "profilePicture": "",
+    "aboutMe": "",
+    "personalId": "",
+    "dateOfBirth": "",
+    "placeOfBirth": ""
+  },
+  "education": [
+    {
+      "id": "edu_1",
+      "institution": "Begum Rokeya University, Rangpur",
+      "location": "Rangpur, Bangladesh",
+      "degree": "Master’s in Statistics",
+      "major": "",
+      "date": "2024-2025",
+      "gpa": "4.00/4.00",
+      "ranking": "Merit Position: 1st",
+      "thesis": "Immune Cell (PBMC) Type Classification and Identification of Cell Type-Specific Genes using Machine Learning in Single-Cell RAN-Seq Data with Functional Analysis and Drug Repurposing.",
+      "advisor": "",
+      "coursework": ""
+    },
+    {
+      "id": "edu_2",
+      "institution": "Begum Rokeya University, Rangpur",
+      "location": "Rangpur, Bangladesh",
+      "degree": "Bachelor’s in Statistics",
+      "major": "",
+      "date": "2019-2024",
+      "gpa": "3.89/4.00",
+      "ranking": "Merit Position: 1st",
+      "thesis": "Project: Characterization and Classification of Cells Using Single-cell RNA-seq Data.",
+      "advisor": "",
+      "coursework": ""
+    }
+  ],
+  "researchExperience": [
+    {
+      "id": "rex_1",
+      "institution": "Begum Rokeya University",
+      "location": "Northern Bangladesh",
+      "role": "Field Research Assistant",
+      "date": "",
+      "supervisor": "",
+      "bullets": [
+        "Field Research Assistant in Begum Rokeya University",
+        "Collected and analyzed primary data on childbirth preferences in Northern Bangladesh.",
+        "Performed descriptive and inferential statistical analysis using SPSS and R.",
+        "Contributed to manuscript preparation for peer-reviewed publication."
+      ]
+    }
+  ],
+  "experience": [],
+  "selectedPublications": [],
+  "selectedProjects": [],
+  "honorsAwardsScholarships": [],
+  "standardizedTests": [],
+  "certificationsTraining": [],
+  "activities": [],
+  "additional": {
+    "technicalSkills": "",
+    "programmingSkills": "Proficient in R, SPSS, Basic in Python, Orange for Data Mining",
+    "laboratorySkills": "",
+    "languages": "Bengali – Native, English – Fluent (Listening, Reading, Writing and Speaking), Hindi & Urdu – Conversational (Listening & Speaking)",
+    "professionalMemberships": "",
+    "peerReviewActivities": "",
+    "certifications": "",
+    "awards": "",
+    "additionalAcademicStrength": ""
+  },
+  "removedContentJustification": {
+    "removedSections": [],
+    "removedPublications": [],
+    "removedProjects": [],
+    "removedExperience": [],
+    "removedEducation": [],
+    "overallFilteringSummary": ""
+  },
+  "customSections": [
+    {
+      "id": "sec_research",
+      "sectionTitle": "RESEARCH",
+      "items": [
+        {
+          "id": "res_1",
+          "title": "Rahman, M.M., Darwin, C., Amin, M.M.I., Sujana, S. T. A. Identifying key influencers of patient satisfaction using an explainable machine learning approach. *Sci Rep* 15, 35607 (2025). https://doi.org/10.1038/s41598-025-18809-x [Q1]"
+        },
+        {
+          "id": "res_2",
+          "title": "Sujana, S. T. A., Shahjaman, M., & Singha, A. C. (2025). Application of bioinformatic tools in cell type classification for single-cell RNA-seq data. *Computational Biology and Chemistry*, 115, 108332. https://doi.org/10.1016/j.compbiolchem.2024.108332 [Q2]"
+        },
+        {
+          "id": "res_3",
+          "title": "Exploring Women's Preferences for Husbands' Presence in the Delivery Room During Childbirth in Northern Bangladesh. (Under Peer Review in *Family Relations* [Q1])"
+        },
+        {
+          "id": "res_4",
+          "title": "The Impact of Industrial Emissions on Air Pollution & GDP in Bangladesh. [Ongoing work]"
+        },
+        {
+          "id": "res_5",
+          "title": "Exploring Women’s Preferences for Husbands’ Presence in the Delivery Room in Bangladesh Using Explainable Machine Learning. [Abstract & research overview](https://doi.org)"
+        }
+      ]
+    },
+    {
+      "id": "sec_prog_skills",
+      "sectionTitle": "PROGRAMMING SKILLS",
+      "items": [
+        {
+          "id": "prog_1",
+          "title": "Proficient in R, SPSS, Basic in Python, Orange for Data Mining"
+        }
+      ]
+    },
+    {
+      "id": "sec_book_chapter",
+      "sectionTitle": "BOOK CHAPTER",
+      "items": [
+        {
+          "id": "bk_1",
+          "title": "Sujana, S. T. A., Rahman, M. M. (2026). Environmental engineering solutions for air, water, and soil protection. In *Environmental Protection: Strategies and Engineering Solutions*. Istanbul, Türkiye: Haliç Publishing. ISBN: 978-625-93102-9-9. [Book Link](https://halicpublishing.com)"
+        },
+        {
+          "id": "bk_2",
+          "title": "Sujana, S. T. A., Rahman, M. M. (2026). Machine learning for health care prediction. In *Intelligent Systems: From Data to Decisions*. Istanbul, Türkiye: Haliç Publishing. ISBN: 978-625-93102-4-4. [Book Link](https://halicpublishing.com)"
+        }
+      ]
+    },
+    {
+      "id": "sec_awards",
+      "sectionTitle": "AWARDS AND HONORS",
+      "items": [
+        {
+          "id": "awd_1",
+          "title": "National Science and Technology (NST) Fellowship Ranked 17th nationwide in Physical Sciences by the Government of Bangladesh.",
+          "date": "2024-25"
+        },
+        {
+          "id": "awd_2",
+          "title": "Merit scholarship issued by the Begum Rokeya University, Rangpur, Bangladesh in outstanding academic result for Seven (7) times during the undergraduate and postgraduate programs.",
+          "date": "2020-25"
+        },
+        {
+          "id": "awd_3",
+          "title": "Education Board Scholarship in HSC awarded by the Government of the Republic of Bangladesh.",
+          "date": "2018"
+        },
+        {
+          "id": "awd_4",
+          "title": "Junior School Certificate Scholarship (Talent Pool) – Ministry of Education.",
+          "date": "2013"
+        },
+        {
+          "id": "awd_5",
+          "title": "Primary School Certificate Scholarship (Talent Pool) – Ministry of Primary & Mass Education.",
+          "date": "2010"
+        }
+      ]
+    },
+    {
+      "id": "sec_certs",
+      "sectionTitle": "CERTIFICATION AND COURSES",
+      "items": [
+        {
+          "id": "cert_1",
+          "title": "Econometrics: Methods and Applications — Erasmus University (Coursera)",
+          "date": "2022"
+        },
+        {
+          "id": "cert_2",
+          "title": "Demographic & Health Survey — Johns Hopkins University (Coursera)",
+          "date": "2022"
+        },
+        {
+          "id": "cert_3",
+          "title": "Youth Action on Sustainable & Cohesive Bangladesh — Youth Club of Bangladesh",
+          "date": "2019"
+        }
+      ]
+    },
+    {
+      "id": "sec_invited_conf",
+      "sectionTitle": "INVITED CONFERENCE",
+      "items": [
+        {
+          "id": "inv_1",
+          "title": "Distinguished Speaker for 6th International Conference on Future of Preventive Medicine and Public Health",
+          "date": "Mar 23-24, 2026",
+          "location": "Rome, Italy"
+        },
+        {
+          "id": "inv_2",
+          "title": "Speaker for 2nd International Conference on Advances in Bioinformatics and Systems Biology.",
+          "date": "Oct 9-10, 2025",
+          "location": "Philadelphia, USA"
+        }
+      ]
+    },
+    {
+      "id": "sec_perticipated_conf",
+      "sectionTitle": "PERTICIPATED CONFERENCE",
+      "items": [
+        {
+          "id": "pconf_1",
+          "title": "8th International Conference on The Role of Statistics and Data Science in 4IR (ICRSDS4IR), held at the University of Rajshahi.",
+          "date": "Dec 26-28, 2024"
+        },
+        {
+          "id": "pconf_2",
+          "title": "9th International Antalya Scientific Research and Innovative Studies Congress, held at Antalya, Turkiye.",
+          "date": "Nov 20-23, 2025"
+        },
+        {
+          "id": "pconf_3",
+          "title": "17th International Congress Scientific Research, China to Adriatic held at Van, Türkiye.",
+          "date": "Dec 05-07, 2025"
+        },
+        {
+          "id": "pconf_4",
+          "title": "EL RUHA 14th International Conference on Scientific Research held at Şanlıurfa, Türkiye [Certificate](https://example.com), [Certificate](https://example.com)",
+          "date": "Dec 14-16, 2025"
+        },
+        {
+          "id": "pconf_5",
+          "title": "4th International Scientific Research and Innovation Congress held at Mudanya University, Bursa, Türkiye [Certificate](https://example.com), [Certificate](https://example.com), [Certificate](https://example.com), [Certificate](https://example.com)",
+          "date": "Dec 14-16, 2025"
+        },
+        {
+          "id": "pconf_6",
+          "title": "4th International Paris Congress on Medical & Health Sciences held in Paris, France",
+          "date": "Dec 18-21, 2025"
+        },
+        {
+          "id": "pconf_7",
+          "title": "6th International Eurasia Scientific Research and Innovation Congress held at Dubai",
+          "date": "Jan 6-10, 2026"
+        },
+        {
+          "id": "pconf_8",
+          "title": "8th International Congress of Thrace Scientific Research held at Edirne, Turkiye",
+          "date": "Dec 20-21, 2025"
+        }
+      ]
+    },
+    {
+      "id": "sec_editorial",
+      "sectionTitle": "EDITORIAL EXPERIENCE",
+      "items": [
+        {
+          "id": "ed_1",
+          "title": "Editorial Board Member, OnLine Journal of Biological Sciences, Science Publication.",
+          "date": "Jan 2025-Present"
+        },
+        {
+          "id": "ed_2",
+          "title": "Reviewer, Online Journal of Biological Sciences [Certificate](https://example.com), [Certificate](https://example.com), [Certificate](https://example.com)",
+          "date": "Jan 2025-Present"
+        },
+        {
+          "id": "ed_3",
+          "title": "Member, [SciPinion Scientific Community, USA](https://scipinion.com)",
+          "date": "Mar 2025-Present"
+        }
+      ]
+    },
+    {
+      "id": "sec_seminar",
+      "sectionTitle": "PERTICIPATED SEMINAR",
+      "items": [
+        {
+          "id": "sem_1",
+          "title": "Seminar on \"Nordic Study Destination: Where data meets innovation in Statistics & Economics\"",
+          "date": "Nov 2024"
+        },
+        {
+          "id": "sem_2",
+          "title": "Seminar on \"Higher Studies in USA: A Roadmap to Your Dream Destination\" held in Department of Statistics, BRUR”",
+          "date": "May 2024"
+        },
+        {
+          "id": "sem_3",
+          "title": "Seminar on “An Introduction to Modern Statistical Learning and Data Science”",
+          "date": "Sep 2022"
+        }
+      ]
+    },
+    {
+      "id": "sec_volunteering",
+      "sectionTitle": "VOLUNTEERING EXPERIENCE",
+      "items": [
+        {
+          "id": "vol_1",
+          "title": "Member, SOPNOSIRI — A volunteer initiative teaching roadside children lacking formal education."
+        }
+      ]
+    },
+    {
+      "id": "sec_languages",
+      "sectionTitle": "LANGUAGE SKILLS",
+      "items": [
+        {
+          "id": "lang_1",
+          "title": "Bengali – Native"
+        },
+        {
+          "id": "lang_2",
+          "title": "English – Fluent (Listening, Reading, Writing and Speaking)"
+        },
+        {
+          "id": "lang_3",
+          "title": "Hindi & Urdu – Conversational (Listening & Speaking)"
+        }
+      ]
+    },
+    {
+      "id": "sec_references",
+      "sectionTitle": "REFERENCES",
+      "items": [
+        {
+          "id": "ref_1",
+          "title": "Atul Chandra Singha (Supervisor)",
+          "subtitle": "Assistant Professor, Statistics, Begum Rokeya University",
+          "description": "Email: atul@brur.ac.bd | Phone: +8801725204479"
+        },
+        {
+          "id": "ref_2",
+          "title": "Md Ahasan Habib Sarkar",
+          "subtitle": "Sessional Lecturer, Finance, University of Sydney",
+          "description": "Email: ahasan.habib@sydney.edu.au | Phone: +61 430 507 058"
+        }
+      ]
+    }
+  ],
+  "hiddenSections": [],
+  "themeColor": "classic",
+  "fontFamily": "times"
+}
+

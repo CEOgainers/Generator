@@ -11,8 +11,21 @@ import {
 import { saveAs } from "file-saver";
 import { ResumeData } from "../app/context/ResumeContext";
 
-export const generateWordDoc = async (data: ResumeData, template: "ivy" | "modern" | "europass" | "hybrid" = "hybrid") => {
+export const createWordDocBlob = async (
+  data: ResumeData,
+  template: "strict-2page" | "strict-1page" | "scholar" | "ivy" | "modern" | "europass" | "hybrid" = "strict-2page"
+): Promise<{ blob: Blob; filename: string }> => {
   const sections = [];
+
+  const fontMap: Record<string, string> = {
+    times: "Times New Roman",
+    arial: "Arial",
+    calibri: "Calibri",
+    georgia: "Georgia",
+  };
+  const docxFont = fontMap[data.fontFamily || "times"] || "Times New Roman";
+  const scale = (data.fontSize || 100) / 100;
+  const scaleSize = (base: number) => Math.max(14, Math.round(base * scale));
 
   const displayName = data.personalInfo.fullName || `${data.personalInfo.firstName} ${data.personalInfo.lastName}`;
 
@@ -24,37 +37,157 @@ export const generateWordDoc = async (data: ResumeData, template: "ivy" | "moder
         new TextRun({
           text: displayName.toUpperCase(),
           bold: true,
-          size: 40, // 20pt
-          font: "Times New Roman",
+          size: scaleSize(38),
+          font: docxFont,
         }),
       ],
     })
   );
 
-  // Contact Info row
-  const contactParts = [];
-  if (data.personalInfo.location) contactParts.push(data.personalInfo.location);
-  if (data.personalInfo.phone) contactParts.push(data.personalInfo.phone);
-  if (data.personalInfo.email) contactParts.push(data.personalInfo.email);
-  if (data.personalInfo.linkedin) contactParts.push("LinkedIn");
-  if (data.personalInfo.portfolio) contactParts.push("Portfolio");
-  if (data.personalInfo.orcid) contactParts.push(`ORCID: ${data.personalInfo.orcid}`);
-  if (data.personalInfo.nationality) contactParts.push(`Nationality: ${data.personalInfo.nationality}`);
-  if (data.personalInfo.personalId) contactParts.push(`ID: ${data.personalInfo.personalId}`);
-  if (data.personalInfo.dateOfBirth) contactParts.push(`DOB: ${data.personalInfo.dateOfBirth}`);
-  if (data.personalInfo.placeOfBirth) contactParts.push(`POB: ${data.personalInfo.placeOfBirth}`);
+  // Contact Info row with real ExternalHyperlinks
+  const contactChildren: (TextRun | ExternalHyperlink)[] = [];
+  const addSep = () => {
+    if (contactChildren.length > 0) {
+      contactChildren.push(new TextRun({ text: " | ", size: scaleSize(20), font: docxFont }));
+    }
+  };
+
+  if (data.personalInfo.location) {
+    addSep();
+    contactChildren.push(new TextRun({ text: data.personalInfo.location, size: scaleSize(20), font: docxFont }));
+  }
+  if (data.personalInfo.phone) {
+    addSep();
+    contactChildren.push(new TextRun({ text: `Phone: ${data.personalInfo.phone}`, size: scaleSize(20), font: docxFont }));
+  }
+  if (data.personalInfo.email) {
+    addSep();
+    contactChildren.push(new TextRun({ text: "Email: ", size: scaleSize(20), font: docxFont }));
+    contactChildren.push(
+      new ExternalHyperlink({
+        children: [
+          new TextRun({
+            text: data.personalInfo.email,
+            style: "Hyperlink",
+            size: scaleSize(20),
+            font: docxFont,
+          }),
+        ],
+        link: `mailto:${data.personalInfo.email}`,
+      })
+    );
+  }
+  if (data.personalInfo.googleScholar) {
+    addSep();
+    const url = data.personalInfo.googleScholar.startsWith("http")
+      ? data.personalInfo.googleScholar
+      : `https://${data.personalInfo.googleScholar}`;
+    contactChildren.push(new TextRun({ text: "Google Scholar: ", size: scaleSize(20), font: docxFont }));
+    contactChildren.push(
+      new ExternalHyperlink({
+        children: [
+          new TextRun({
+            text: displayName || "Profile",
+            style: "Hyperlink",
+            size: scaleSize(20),
+            font: docxFont,
+          }),
+        ],
+        link: url,
+      })
+    );
+  }
+  if (data.personalInfo.researchGate) {
+    addSep();
+    const url = data.personalInfo.researchGate.startsWith("http")
+      ? data.personalInfo.researchGate
+      : `https://${data.personalInfo.researchGate}`;
+    contactChildren.push(new TextRun({ text: "ResearchGate: ", size: scaleSize(20), font: docxFont }));
+    contactChildren.push(
+      new ExternalHyperlink({
+        children: [
+          new TextRun({
+            text: displayName || "Profile",
+            style: "Hyperlink",
+            size: scaleSize(20),
+            font: docxFont,
+          }),
+        ],
+        link: url,
+      })
+    );
+  }
+  if (data.personalInfo.linkedin) {
+    addSep();
+    const url = data.personalInfo.linkedin.startsWith("http")
+      ? data.personalInfo.linkedin
+      : `https://${data.personalInfo.linkedin}`;
+    contactChildren.push(new TextRun({ text: "LinkedIn: ", size: scaleSize(20), font: docxFont }));
+    contactChildren.push(
+      new ExternalHyperlink({
+        children: [
+          new TextRun({
+            text: displayName || "Profile",
+            style: "Hyperlink",
+            size: scaleSize(20),
+            font: docxFont,
+          }),
+        ],
+        link: url,
+      })
+    );
+  }
+  if (data.personalInfo.orcid) {
+    addSep();
+    const cleanOrcid = data.personalInfo.orcid
+      .replace(/^https?:\/\/(www\.)?orcid\.org\//, "")
+      .replace(/^orcid:\s*/i, "")
+      .trim();
+    contactChildren.push(new TextRun({ text: "ORCID: ", size: scaleSize(20), font: docxFont }));
+    contactChildren.push(
+      new ExternalHyperlink({
+        children: [
+          new TextRun({
+            text: cleanOrcid,
+            style: "Hyperlink",
+            size: scaleSize(20),
+            font: docxFont,
+          }),
+        ],
+        link: `https://orcid.org/${cleanOrcid}`,
+      })
+    );
+  }
+  if (data.personalInfo.portfolio) {
+    addSep();
+    const url = data.personalInfo.portfolio.startsWith("http")
+      ? data.personalInfo.portfolio
+      : `https://${data.personalInfo.portfolio}`;
+    contactChildren.push(new TextRun({ text: "Portfolio: ", size: scaleSize(20), font: docxFont }));
+    contactChildren.push(
+      new ExternalHyperlink({
+        children: [
+          new TextRun({
+            text: displayName || "Website",
+            style: "Hyperlink",
+            size: scaleSize(20),
+            font: docxFont,
+          }),
+        ],
+        link: url,
+      })
+    );
+  }
+  if (data.personalInfo.nationality) {
+    addSep();
+    contactChildren.push(new TextRun({ text: `Nationality: ${data.personalInfo.nationality}`, size: scaleSize(20), font: docxFont }));
+  }
 
   sections.push(
     new Paragraph({
       alignment: AlignmentType.CENTER,
       spacing: { after: 200 },
-      children: [
-        new TextRun({
-          text: contactParts.join(" | "),
-          size: 22, // 11pt
-          font: "Times New Roman",
-        }),
-      ],
+      children: contactChildren,
     })
   );
 
@@ -75,8 +208,8 @@ export const generateWordDoc = async (data: ResumeData, template: "ivy" | "moder
           new TextRun({
             text: title.toUpperCase(),
             bold: true,
-            size: 24, // 12pt
-            font: "Times New Roman",
+            size: scaleSize(24),
+            font: docxFont,
           }),
         ],
       })
@@ -88,8 +221,8 @@ export const generateWordDoc = async (data: ResumeData, template: "ivy" | "moder
       new Paragraph({
         tabStops: [{ type: "right", position: 9000 }],
         children: [
-          new TextRun({ text: leftBold, bold: true, size: 22, font: "Times New Roman" }),
-          new TextRun({ text: `\t${rightNormal}`, size: 22, font: "Times New Roman" }),
+          new TextRun({ text: leftBold, bold: true, size: scaleSize(21), font: docxFont }),
+          new TextRun({ text: `\t${rightNormal}`, size: scaleSize(21), font: docxFont }),
         ],
       })
     );
@@ -101,8 +234,8 @@ export const generateWordDoc = async (data: ResumeData, template: "ivy" | "moder
         tabStops: [{ type: "right", position: 9000 }],
         spacing: { after: 50 },
         children: [
-          new TextRun({ text: leftItalic, italics: true, size: 22, font: "Times New Roman" }),
-          new TextRun({ text: `\t${rightItalic}`, italics: true, size: 22, font: "Times New Roman" }),
+          new TextRun({ text: leftItalic, italics: true, size: scaleSize(21), font: docxFont }),
+          new TextRun({ text: `\t${rightItalic}`, italics: true, size: scaleSize(21), font: docxFont }),
         ],
       })
     );
@@ -115,8 +248,8 @@ export const generateWordDoc = async (data: ResumeData, template: "ivy" | "moder
         children: [
           new TextRun({
             text: text,
-            size: 22,
-            font: "Times New Roman",
+            size: scaleSize(21),
+            font: docxFont,
           }),
         ],
       })
@@ -126,9 +259,9 @@ export const generateWordDoc = async (data: ResumeData, template: "ivy" | "moder
   const addParagraph = (text: string, boldPrefix?: string) => {
     const children = [];
     if (boldPrefix) {
-      children.push(new TextRun({ text: `${boldPrefix} `, bold: true, size: 22, font: "Times New Roman" }));
+      children.push(new TextRun({ text: `${boldPrefix} `, bold: true, size: scaleSize(21), font: docxFont }));
     }
-    children.push(new TextRun({ text: text, size: 22, font: "Times New Roman" }));
+    children.push(new TextRun({ text: text, size: scaleSize(21), font: docxFont }));
 
     sections.push(
       new Paragraph({
@@ -192,7 +325,7 @@ export const generateWordDoc = async (data: ResumeData, template: "ivy" | "moder
     addSectionHeader("Selected Publications");
     data.selectedPublications.forEach((pub) => {
       const children: any[] = [
-        new TextRun({ text: `${pub.authors}. (${pub.date}). `, size: 22, font: "Times New Roman" }),
+        new TextRun({ text: `${pub.authors}. (${pub.date}). `, size: scaleSize(21), font: docxFont }),
       ];
 
       if (pub.link) {
@@ -202,30 +335,63 @@ export const generateWordDoc = async (data: ResumeData, template: "ivy" | "moder
               new TextRun({
                 text: `"${pub.title}"`,
                 style: "Hyperlink",
-                size: 22,
-                font: "Times New Roman",
+                size: scaleSize(21),
+                font: docxFont,
               }),
             ],
             link: pub.link,
           })
         );
       } else {
-        children.push(new TextRun({ text: `"${pub.title}"`, size: 22, font: "Times New Roman" }));
+        children.push(new TextRun({ text: `"${pub.title}"`, size: scaleSize(21), font: docxFont }));
       }
 
-      children.push(new TextRun({ text: ` `, size: 22, font: "Times New Roman" }));
-      children.push(new TextRun({ text: pub.journal, italics: true, size: 22, font: "Times New Roman" }));
+      children.push(new TextRun({ text: ` `, size: scaleSize(21), font: docxFont }));
+      children.push(new TextRun({ text: pub.journal, italics: true, size: scaleSize(21), font: docxFont }));
       
       const extraPubInfo = [];
       if (pub.publisher) extraPubInfo.push(pub.publisher);
       if (pub.quartile) extraPubInfo.push(pub.quartile);
       if (pub.status) extraPubInfo.push(pub.status);
-      if (pub.doi) extraPubInfo.push(`DOI: ${pub.doi}`);
 
       if (extraPubInfo.length > 0) {
-        children.push(new TextRun({ text: ` (${extraPubInfo.join(", ")})`, size: 22, font: "Times New Roman" }));
+        children.push(new TextRun({ text: ` (${extraPubInfo.join(", ")})`, size: scaleSize(21), font: docxFont }));
       }
-      children.push(new TextRun({ text: `.`, size: 22, font: "Times New Roman" }));
+      if (pub.doi) {
+        const cleanDoi = pub.doi.replace(/^doi:\s*/i, "").trim();
+        const doiUrl = cleanDoi.startsWith("http") ? cleanDoi : `https://doi.org/${cleanDoi}`;
+        children.push(new TextRun({ text: ` DOI: `, size: scaleSize(21), font: docxFont }));
+        children.push(
+          new ExternalHyperlink({
+            children: [
+              new TextRun({
+                text: cleanDoi,
+                style: "Hyperlink",
+                size: scaleSize(21),
+                font: docxFont,
+              }),
+            ],
+            link: doiUrl,
+          })
+        );
+      } else if (pub.link) {
+        const cleanUrl = pub.link.startsWith("http") ? pub.link : `https://${pub.link}`;
+        children.push(new TextRun({ text: ` Link: `, size: scaleSize(21), font: docxFont }));
+        children.push(
+          new ExternalHyperlink({
+            children: [
+              new TextRun({
+                text: cleanUrl,
+                style: "Hyperlink",
+                size: scaleSize(21),
+                font: docxFont,
+              }),
+            ],
+            link: cleanUrl,
+          })
+        );
+      }
+      children.push(new TextRun({ text: `.`, size: scaleSize(21), font: docxFont }));
 
       sections.push(
         new Paragraph({
@@ -377,12 +543,30 @@ export const generateWordDoc = async (data: ResumeData, template: "ivy" | "moder
   });
 
   const clientName = (data.personalInfo.fullName || `${data.personalInfo.firstName || ""} ${data.personalInfo.lastName || ""}`).trim().replace(/\s+/g, "_") || "Client";
-  const filename = template === "ivy" 
+  const filename = template === "strict-2page"
+    ? `${clientName}_Academic_2Page_CV.docx`
+    : template === "strict-1page"
+    ? `${clientName}_Academic_1Page_CV.docx`
+    : template === "scholar"
+    ? `${clientName}_Academic_Scholar_CV.docx`
+    : template === "ivy" 
     ? `${clientName}_Academic V.2.docx` 
     : template === "hybrid" 
     ? `${clientName}_Hybrid_CV.docx` 
+    : template === "europass"
+    ? `${clientName}_Europass_CV.docx`
+    : template === "modern"
+    ? `${clientName}_Modern_Academic_CV.docx`
     : `${clientName}_Academic_Cv.docx`;
 
   const blob = await Packer.toBlob(doc);
+  return { blob, filename };
+};
+
+export const generateWordDoc = async (
+  data: ResumeData,
+  template: "strict-2page" | "strict-1page" | "scholar" | "ivy" | "modern" | "europass" | "hybrid" = "strict-2page"
+) => {
+  const { blob, filename } = await createWordDocBlob(data, template);
   saveAs(blob, filename);
 };
