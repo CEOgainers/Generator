@@ -90,6 +90,7 @@ export const downloadAllAsZip = async (
     try {
       const pdfBlob = await createPdfBlobFromElement(el, {
         isSinglePage: t.isSinglePage,
+        europassBlueFrame: t.id === "europass-classic",
       });
       zip.file(t.filename, pdfBlob);
     } catch (err) {

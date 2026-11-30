@@ -23,9 +23,9 @@ interface LinkBox {
  */
 export const createPdfBlobFromElement = async (
   element: HTMLElement,
-  options: { isSinglePage?: boolean } = {}
+  options: { isSinglePage?: boolean; europassBlueFrame?: boolean } = {}
 ): Promise<Blob> => {
-  const { isSinglePage = false } = options;
+  const { isSinglePage = false, europassBlueFrame = false } = options;
 
   // Ensure fonts & layout are settled
   if (typeof document !== "undefined" && document.fonts?.ready) {
@@ -146,8 +146,8 @@ export const createPdfBlobFromElement = async (
 
   // Multi-page smart pagination
   const pageDomHeight = pdfHeight / ptPerDomPx; // ~1056px for 816px width
-  const subsequentTopMarginDom = 42; // ~0.44in top margin on pages 2+ matching page 1
-  const bottomMarginDom = 42; // ~0.44in bottom safety buffer matching page 1
+  const subsequentTopMarginDom = europassBlueFrame ? 62 : 42; // Extra top room for blue frame on pages 2+
+  const bottomMarginDom = europassBlueFrame ? 64 : 42; // Extra bottom room for blue frame on every page
 
   const slices: Array<{ startDomY: number; endDomY: number; topOffsetDom: number }> = [];
   let cursorY = 0;
@@ -232,6 +232,19 @@ export const createPdfBlobFromElement = async (
 
     pdf.addImage(sliceImg, "JPEG", 0, drawY, pdfWidth, drawH, undefined, "FAST");
 
+    // Draw crisp vector Europass Classic light-blue corner frame on EVERY page
+    if (europassBlueFrame) {
+      pdf.setFillColor(140, 170, 212); // #8caad4
+      // Top horizontal bar + left & right corner legs
+      pdf.rect(0, 0, pdfWidth, 16.5, "F");
+      pdf.rect(0, 16.5, 13.5, 41, "F");
+      pdf.rect(pdfWidth - 13.5, 16.5, 13.5, 41, "F");
+      // Bottom horizontal bar + left & right corner legs
+      pdf.rect(0, pdfHeight - 16.5, pdfWidth, 16.5, "F");
+      pdf.rect(0, pdfHeight - 16.5 - 41, 13.5, 41, "F");
+      pdf.rect(pdfWidth - 13.5, pdfHeight - 16.5 - 41, 13.5, 41, "F");
+    }
+
     // Overlay clickable link annotations belonging to this page slice
     linkBoxes.forEach((lnk) => {
       const centerDomY = lnk.top + lnk.height / 2;
@@ -254,7 +267,7 @@ export const createPdfBlobFromElement = async (
 export const downloadElementAsPdf = async (
   element: HTMLElement,
   filename: string,
-  options: { isSinglePage?: boolean } = {}
+  options: { isSinglePage?: boolean; europassBlueFrame?: boolean } = {}
 ): Promise<void> => {
   const blob = await createPdfBlobFromElement(element, options);
   saveAs(blob, filename.endsWith(".pdf") ? filename : `${filename}.pdf`);

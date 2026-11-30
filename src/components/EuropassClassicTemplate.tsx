@@ -63,8 +63,8 @@ const EuropassClassicTemplate = forwardRef<HTMLDivElement>((props, ref) => {
 
   return (
     <div className={styles.resumePage} ref={ref} style={{ fontFamily: currentFont, zoom: fontScale }}>
-      <div className={styles.pageDecorationTop}></div>
-      <div className={styles.pageDecorationBottom}></div>
+      <div className={styles.pageDecorationTop} data-html2canvas-ignore="true"></div>
+      <div className={styles.pageDecorationBottom} data-html2canvas-ignore="true"></div>
 
       {/* Header */}
       <div className={styles.headerSection}>

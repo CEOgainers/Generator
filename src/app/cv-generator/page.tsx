@@ -195,6 +195,7 @@ export default function CVGeneratorPage() {
       setStatusMessage("Generating crisp PDF with clickable links...");
       await downloadElementAsPdf(componentRef.current, documentTitle, {
         isSinglePage: template === "strict-1page",
+        europassBlueFrame: template === "europass-classic",
       });
       setStatusMessage("PDF downloaded successfully!");
       setTimeout(() => setStatusMessage(null), 3000);
