@@ -11,6 +11,7 @@ import ModernTemplate from "../../components/ModernTemplate";
 import EuropassTemplate from "../../components/EuropassTemplate";
 import EuropassClassicTemplate from "../../components/EuropassClassicTemplate";
 import LatexWinningTemplate from "../../components/LatexWinningTemplate";
+import UcfScreeningTemplate from "../../components/UcfScreeningTemplate";
 import HybridTemplate from "../../components/HybridTemplate";
 import { useResume } from "../context/ResumeContext";
 import { generateWordDoc } from "../../lib/docxGenerator";
@@ -54,6 +55,7 @@ export default function CVGeneratorPage() {
   const hiddenModernRef = useRef<HTMLDivElement>(null);
   const hiddenEuropassRef = useRef<HTMLDivElement>(null);
   const hiddenEuropassClassicRef = useRef<HTMLDivElement>(null);
+  const hiddenUcfScreeningRef = useRef<HTMLDivElement>(null);
 
   const clientName = data?.personalInfo
     ? (
@@ -77,6 +79,8 @@ export default function CVGeneratorPage() {
       ? `${finalClientName}_Academic_V2`
       : template === "hybrid"
       ? `${finalClientName}_Hybrid_CV`
+      : template === "ucf-screening"
+      ? `${finalClientName}_UCF_Screening_CV`
       : `${finalClientName}_Academic_CV`;
 
   const handlePrint = useReactToPrint({
@@ -208,6 +212,7 @@ export default function CVGeneratorPage() {
         modern: hiddenModernRef.current,
         europass: hiddenEuropassRef.current,
         "europass-classic": hiddenEuropassClassicRef.current,
+        "ucf-screening": hiddenUcfScreeningRef.current,
       };
 
       const targetEl = refMap[template] || componentRef.current;
@@ -249,12 +254,13 @@ export default function CVGeneratorPage() {
         ivy: hiddenIvyRef.current,
         europass: hiddenEuropassRef.current,
         "europass-classic": hiddenEuropassClassicRef.current,
+        "ucf-screening": hiddenUcfScreeningRef.current,
       };
 
       await downloadAllAsZip(data, templateElements, template, (msg) => {
         setStatusMessage(msg);
       });
-      setStatusMessage("All 9 PDFs + Editable .docx + LaTeX (.tex) + JSON downloaded in ZIP!");
+      setStatusMessage("All 10 PDFs + Editable .docx + LaTeX (.tex) + JSON downloaded in ZIP!");
       setTimeout(() => setStatusMessage(null), 4500);
     } catch (err) {
       console.error("Error downloading all as zip:", err);
@@ -432,6 +438,7 @@ export default function CVGeneratorPage() {
                   <option value="ivy">Ivy League</option>
                   <option value="europass">Europass Clean (No Overlap)</option>
                   <option value="europass-classic">Europass Classic (Blue Frame)</option>
+                  <option value="ucf-screening">🏛️ UCF Screening CV (FL 1010.35)</option>
                 </select>
               </div>
 
@@ -554,6 +561,7 @@ export default function CVGeneratorPage() {
           {template === "modern" && <ModernTemplate ref={componentRef} />}
           {template === "europass" && <EuropassTemplate ref={componentRef} />}
           {template === "europass-classic" && <EuropassClassicTemplate ref={componentRef} />}
+          {template === "ucf-screening" && <UcfScreeningTemplate ref={componentRef} />}
         </div>
 
         {/* Hidden Offscreen Renderers for Multi-Format ZIP PDF Export */}
@@ -579,6 +587,7 @@ export default function CVGeneratorPage() {
             <ModernTemplate ref={hiddenModernRef} />
             <EuropassTemplate ref={hiddenEuropassRef} />
             <EuropassClassicTemplate ref={hiddenEuropassClassicRef} />
+            <UcfScreeningTemplate ref={hiddenUcfScreeningRef} />
           </div>
         )}
       </section>

@@ -14,7 +14,8 @@ export type CvTemplateId =
   | "modern"
   | "ivy"
   | "europass"
-  | "europass-classic";
+  | "europass-classic"
+  | "ucf-screening";
 
 export const downloadAllAsZip = async (
   data: ResumeData,
@@ -83,6 +84,11 @@ export const downloadAllAsZip = async (
       id: "europass-classic",
       filename: `${clientName}_Europass_Classic_BlueFrame_CV.pdf`,
       description: "Europass Classic Blue Frame CV (PDF)",
+    },
+    {
+      id: "ucf-screening",
+      filename: `${clientName}_UCF_Screening_FL1010_35_CV.pdf`,
+      description: "UCF Screening CV (Florida Statute 1010.35 PDF)",
     },
   ];
 
