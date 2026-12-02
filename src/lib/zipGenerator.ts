@@ -3,8 +3,10 @@ import { saveAs } from "file-saver";
 import { ResumeData } from "../app/context/ResumeContext";
 import { createWordDocBlob } from "./docxGenerator";
 import { createPdfBlobFromElement } from "./pdfGenerator";
+import { createLatexBlob } from "./latexGenerator";
 
 export type CvTemplateId =
+  | "latex-winning"
   | "strict-2page"
   | "strict-1page"
   | "scholar"
@@ -36,6 +38,11 @@ export const downloadAllAsZip = async (
     description: string;
     isSinglePage?: boolean;
   }> = [
+    {
+      id: "latex-winning",
+      filename: `${clientName}_Winning_LaTeX_Scholarship_CV.pdf`,
+      description: "Winning LaTeX Scholarship CV (PDF)",
+    },
     {
       id: "strict-2page",
       filename: `${clientName}_Strict_2Page_Academic_CV.pdf`,
@@ -107,6 +114,17 @@ export const downloadAllAsZip = async (
     zip.file(`${clientName}_Editable_CV.docx`, blob);
   } catch (err) {
     console.error("Failed to generate editable .docx:", err);
+  }
+
+  // Generate Overleaf-ready LaTeX (.tex) file
+  if (onProgress) {
+    onProgress("Generating Overleaf-ready LaTeX (.tex) source file...");
+  }
+  try {
+    const { blob: texBlob, filename: texFilename } = createLatexBlob(data);
+    zip.file(texFilename, texBlob);
+  } catch (err) {
+    console.error("Failed to generate .tex file:", err);
   }
 
   // Add structured JSON backup file

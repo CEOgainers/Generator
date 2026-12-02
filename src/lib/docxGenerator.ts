@@ -13,7 +13,7 @@ import { ResumeData } from "../app/context/ResumeContext";
 
 export const createWordDocBlob = async (
   data: ResumeData,
-  template: "strict-2page" | "strict-1page" | "scholar" | "ivy" | "modern" | "europass" | "europass-classic" | "hybrid" = "strict-2page"
+  template: "latex-winning" | "strict-2page" | "strict-1page" | "scholar" | "ivy" | "modern" | "europass" | "europass-classic" | "hybrid" = "strict-2page"
 ): Promise<{ blob: Blob; filename: string }> => {
   const sections = [];
 
@@ -543,7 +543,9 @@ export const createWordDocBlob = async (
   });
 
   const clientName = (data.personalInfo.fullName || `${data.personalInfo.firstName || ""} ${data.personalInfo.lastName || ""}`).trim().replace(/\s+/g, "_") || "Client";
-  const filename = template === "strict-2page"
+  const filename = template === "latex-winning"
+    ? `${clientName}_Winning_Scholarship_CV.docx`
+    : template === "strict-2page"
     ? `${clientName}_Academic_2Page_CV.docx`
     : template === "strict-1page"
     ? `${clientName}_Academic_1Page_CV.docx`
@@ -567,7 +569,7 @@ export const createWordDocBlob = async (
 
 export const generateWordDoc = async (
   data: ResumeData,
-  template: "strict-2page" | "strict-1page" | "scholar" | "ivy" | "modern" | "europass" | "europass-classic" | "hybrid" = "strict-2page"
+  template: "latex-winning" | "strict-2page" | "strict-1page" | "scholar" | "ivy" | "modern" | "europass" | "europass-classic" | "hybrid" = "strict-2page"
 ) => {
   const { blob, filename } = await createWordDocBlob(data, template);
   saveAs(blob, filename);

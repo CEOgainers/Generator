@@ -10,11 +10,13 @@ import ResumeTemplate from "../../components/ResumeTemplate";
 import ModernTemplate from "../../components/ModernTemplate";
 import EuropassTemplate from "../../components/EuropassTemplate";
 import EuropassClassicTemplate from "../../components/EuropassClassicTemplate";
+import LatexWinningTemplate from "../../components/LatexWinningTemplate";
 import HybridTemplate from "../../components/HybridTemplate";
 import { useResume } from "../context/ResumeContext";
 import { generateWordDoc } from "../../lib/docxGenerator";
 import { downloadAllAsZip, CvTemplateId } from "../../lib/zipGenerator";
 import { downloadElementAsPdf } from "../../lib/pdfGenerator";
+import { downloadLatexFile } from "../../lib/latexGenerator";
 import styles from "./page.module.css";
 import {
   Download,
@@ -34,9 +36,7 @@ import Link from "next/link";
 export default function CVGeneratorPage() {
   const { data, loadData, updateData } = useResume();
   const componentRef = useRef<HTMLDivElement>(null);
-  const [template, setTemplate] = useState<
-    "strict-2page" | "strict-1page" | "scholar" | "hybrid" | "ivy" | "modern" | "europass" | "europass-classic"
-  >("strict-2page");
+  const [template, setTemplate] = useState<CvTemplateId>("latex-winning");
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isPasteModalOpen, setIsPasteModalOpen] = useState(false);
   const [pastedJSON, setPastedJSON] = useState("");
@@ -45,6 +45,7 @@ export default function CVGeneratorPage() {
   const [isPdfLoading, setIsPdfLoading] = useState(false);
   const [isRenderingAllForZip, setIsRenderingAllForZip] = useState(false);
 
+  const hiddenLatexWinningRef = useRef<HTMLDivElement>(null);
   const hiddenStrict2Ref = useRef<HTMLDivElement>(null);
   const hiddenStrict1Ref = useRef<HTMLDivElement>(null);
   const hiddenScholarRef = useRef<HTMLDivElement>(null);
@@ -64,7 +65,9 @@ export default function CVGeneratorPage() {
     : "Client";
   const finalClientName = clientName || "Client";
   const documentTitle =
-    template === "strict-2page"
+    template === "latex-winning"
+      ? `${finalClientName}_Winning_LaTeX_Scholarship_CV`
+      : template === "strict-2page"
       ? `${finalClientName}_Academic_2Page_CV`
       : template === "strict-1page"
       ? `${finalClientName}_Academic_1Page_CV`
@@ -196,6 +199,7 @@ export default function CVGeneratorPage() {
       await new Promise((resolve) => setTimeout(resolve, 350));
 
       const refMap: Record<CvTemplateId, HTMLElement | null> = {
+        "latex-winning": hiddenLatexWinningRef.current,
         "strict-2page": hiddenStrict2Ref.current,
         "strict-1page": hiddenStrict1Ref.current,
         scholar: hiddenScholarRef.current,
@@ -236,6 +240,7 @@ export default function CVGeneratorPage() {
       await new Promise((resolve) => setTimeout(resolve, 400));
 
       const templateElements: Partial<Record<CvTemplateId, HTMLElement | null>> = {
+        "latex-winning": hiddenLatexWinningRef.current,
         "strict-2page": hiddenStrict2Ref.current,
         "strict-1page": hiddenStrict1Ref.current,
         scholar: hiddenScholarRef.current,
@@ -249,7 +254,7 @@ export default function CVGeneratorPage() {
       await downloadAllAsZip(data, templateElements, template, (msg) => {
         setStatusMessage(msg);
       });
-      setStatusMessage("All 8 PDF formats + 1 Editable .docx + JSON downloaded in ZIP!");
+      setStatusMessage("All 9 PDFs + Editable .docx + LaTeX (.tex) + JSON downloaded in ZIP!");
       setTimeout(() => setStatusMessage(null), 4500);
     } catch (err) {
       console.error("Error downloading all as zip:", err);
@@ -398,10 +403,10 @@ export default function CVGeneratorPage() {
                 className={styles.zipBtn}
                 onClick={handleDownloadAllZip}
                 disabled={isZipLoading}
-                title="Download all 8 CV templates as separate PDFs + 1 editable .docx + JSON backup in one ZIP"
+                title="Download all 9 CV templates as PDFs + 1 editable .docx + LaTeX (.tex) + JSON backup in one ZIP"
               >
                 <Archive size={16} />
-                {isZipLoading ? "Generating PDFs & DOCX..." : "Download All (8 PDFs + DOCX ZIP)"}
+                {isZipLoading ? "Generating PDFs, .tex & .docx..." : "Download All (PDFs + .tex + .docx ZIP)"}
               </button>
             </div>
           </div>
@@ -416,20 +421,9 @@ export default function CVGeneratorPage() {
                 <select
                   className={styles.selectInput}
                   value={template}
-                  onChange={(e) =>
-                    setTemplate(
-                      e.target.value as
-                        | "strict-2page"
-                        | "strict-1page"
-                        | "scholar"
-                        | "hybrid"
-                        | "ivy"
-                        | "modern"
-                        | "europass"
-                        | "europass-classic"
-                    )
-                  }
+                  onChange={(e) => setTemplate(e.target.value as CvTemplateId)}
                 >
+                  <option value="latex-winning">🏆 Winning LaTeX Style (Scholarship CV)</option>
                   <option value="strict-2page">Strict Academic (2-Page CV)</option>
                   <option value="strict-1page">Strict Academic (1-Page CV)</option>
                   <option value="scholar">Academic Scholar (Sujana Format)</option>
@@ -520,6 +514,17 @@ export default function CVGeneratorPage() {
                 <Printer size={16} /> Print PDF
               </button>
               <button
+                className={styles.secondaryBtn}
+                onClick={() => {
+                  downloadLatexFile(data);
+                  setStatusMessage("LaTeX (.tex) file downloaded! Ready for Overleaf.");
+                  setTimeout(() => setStatusMessage(null), 3000);
+                }}
+                title="Download Overleaf-ready LaTeX (.tex) source file"
+              >
+                <FileText size={16} /> Export .tex
+              </button>
+              <button
                 className={styles.primaryBtn}
                 onClick={handleWordExport}
                 title="Download this template as Microsoft Word (.docx)"
@@ -540,6 +545,7 @@ export default function CVGeneratorPage() {
 
         {/* Live Resume Sheet Preview Container */}
         <div className={styles.resumeContainer}>
+          {template === "latex-winning" && <LatexWinningTemplate ref={componentRef} />}
           {template === "strict-2page" && <StrictTwoPageTemplate ref={componentRef} />}
           {template === "strict-1page" && <StrictOnePageTemplate ref={componentRef} />}
           {template === "scholar" && <ScholarTemplate ref={componentRef} />}
@@ -564,6 +570,7 @@ export default function CVGeneratorPage() {
               zIndex: -1,
             }}
           >
+            <LatexWinningTemplate ref={hiddenLatexWinningRef} />
             <StrictTwoPageTemplate ref={hiddenStrict2Ref} />
             <StrictOnePageTemplate ref={hiddenStrict1Ref} />
             <ScholarTemplate ref={hiddenScholarRef} />

@@ -1,0 +1,269 @@
+.resumePage {
+  width: 8.5in;
+  min-height: 11in;
+  padding: 0.55in 0.65in;
+  background-color: #ffffff;
+  color: #111827;
+  font-family: 'Times New Roman', 'Latin Modern Roman', Georgia, serif;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  margin: 0 auto;
+  box-sizing: border-box;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  line-height: 1.32;
+}
+
+@media print {
+  @page {
+    size: letter portrait;
+    margin: 0.55in 0.65in;
+  }
+  .resumePage {
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 0 !important;
+  }
+  .sectionTitle {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+  .entryBlock,
+  .bulletRow,
+  .numberedRow,
+  .skillRow,
+  .refCard {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 6px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.name {
+  font-family: Arial, Helvetica, 'Segoe UI', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: #163a5f;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin: 0 0 5px 0;
+}
+
+.contactLine {
+  font-size: 12.5px;
+  color: #1f2937;
+  margin: 0 0 3px 0;
+  line-height: 1.35;
+}
+
+.linksLine {
+  font-size: 12.5px;
+  color: #163a5f;
+  margin: 0 0 6px 0;
+  line-height: 1.35;
+}
+
+.linkItem {
+  color: #163a5f !important;
+  text-decoration: none !important;
+}
+
+.linkItem:hover {
+  text-decoration: underline !important;
+}
+
+.headerRule {
+  height: 1px;
+  background-color: #c8d2de;
+  width: 100%;
+  margin: 4px 0 8px 0;
+}
+
+.section {
+  margin-top: 10px;
+  margin-bottom: 8px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.sectionTitle {
+  font-family: Arial, Helvetica, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #163a5f;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  border-bottom: 1.5px solid #163a5f;
+  margin: 0 0 6px 0;
+  padding-bottom: 2px;
+  break-after: avoid !important;
+  page-break-after: avoid !important;
+}
+
+.profileText {
+  font-size: 13.5px;
+  margin: 0;
+  line-height: 1.36;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.entryBlock {
+  margin-bottom: 8px;
+  break-inside: avoid !important;
+  page-break-inside: avoid !important;
+}
+
+.rowBetween {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 13.5px;
+  line-height: 1.35;
+}
+
+.entryTitle {
+  font-weight: 700;
+  color: #111827;
+  font-size: 13.5px;
+}
+
+.entrySubtitle {
+  font-style: italic;
+  color: #1f2937;
+  font-size: 13.5px;
+}
+
+.mutedRight {
+  font-size: 12.5px;
+  color: #555f69;
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.bulletList {
+  margin: 3px 0 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bulletRow {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 2.5px;
+  font-size: 13.5px;
+  line-height: 1.34;
+  break-inside: avoid !important;
+  page-break-inside: avoid !important;
+}
+
+.bulletSymbol {
+  width: 16px;
+  padding-left: 4px;
+  flex-shrink: 0;
+  color: #111827;
+}
+
+.bulletBody {
+  flex: 1;
+  min-width: 0;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.numberedRow {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 5px;
+  font-size: 13.5px;
+  line-height: 1.35;
+  break-inside: avoid !important;
+  page-break-inside: avoid !important;
+}
+
+.numberPrefix {
+  width: 20px;
+  flex-shrink: 0;
+  color: #111827;
+}
+
+.numberedBody {
+  flex: 1;
+  min-width: 0;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.doiLink {
+  color: #163a5f !important;
+  text-decoration: none !important;
+}
+
+.doiLink:hover {
+  text-decoration: underline !important;
+}
+
+.skillsTable {
+  width: 100%;
+  display: table;
+  border-collapse: collapse;
+}
+
+.skillRow {
+  display: table-row;
+  break-inside: avoid !important;
+  page-break-inside: avoid !important;
+}
+
+.skillLabel {
+  display: table-cell;
+  font-weight: 700;
+  font-size: 13.5px;
+  padding: 2px 14px 3px 0;
+  white-space: nowrap;
+  vertical-align: top;
+  color: #111827;
+}
+
+.skillValue {
+  display: table-cell;
+  font-size: 13.5px;
+  padding: 2px 0 3px 0;
+  line-height: 1.35;
+  text-align: justify;
+  text-justify: inter-word;
+  vertical-align: top;
+}
+
+.referencesGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 4px;
+  font-size: 13.5px;
+  line-height: 1.35;
+}
+
+.refCard {
+  break-inside: avoid !important;
+  page-break-inside: avoid !important;
+}
+
+.refName {
+  font-weight: 700;
+  color: #111827;
+}
+
+.bold {
+  font-weight: 700;
+}
